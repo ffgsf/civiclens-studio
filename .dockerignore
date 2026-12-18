@@ -1,0 +1,9 @@
+**
+!*.py
+!requirements-lock.txt
+!web/
+!web/**
+!knowledge/
+!knowledge/**
+**/__pycache__/
+**/*.pyc

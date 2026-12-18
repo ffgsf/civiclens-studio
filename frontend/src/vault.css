@@ -1,0 +1,17 @@
+.vault .vRow,.vHeader{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.vault .vQuestion{font-weight:600}.vault .vNotice,.vPreview{background:#f1f7f5;padding:14px 16px;border-radius:10px;margin:12px 0}
+.vHeader{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;justify-content:space-between}
+.vPreview{background:#f8faf9;border:1px solid #e0eae6;overflow-wrap:anywhere}
+.vPreview details{margin-top:8px;color:#007869}.vPreview summary{font-size:14px}
+.vault input:not([hidden]),.vault select{border:1px solid #c6d8d4;background:white;color:var(--ink);border-radius:8px;padding:9px;min-width:0;flex:1}
+.vault select{width:100%;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M2 3l6 6 6-6' stroke='%23557777' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+.vault .vStep{border-top:1px solid #dfe8e4;color:var(--ink);margin-top:10px;padding-top:7px;font-size:14px}
+.vStep div,.vFoot{font-size:13px;color:var(--sub)}.vFoot{margin-bottom:0!important}.vault .link{font-size:14px}
+.hero .headtools{display:flex;gap:9px}.headtools button{background:#ffffffe6}
+html{font-size:15px}.resultText,.passage,.cite p,.ask textarea,.ask input,.mbody p{font-size:16px}
+.case,.check,.step h4,.subtle,.attr,.bottom .link,.tabs button,.link,.pill,.flag{font-size:14px}
+.step p,.running,.confirmHint,.headnote,.metric small{font-size:13px}.hero:before{background-position:right 19% top -15px}
+@media(max-width:1180px){.hero:before{background-position:right 25% top -7px;background-size:390px auto}.headnote{display:none}.check.push{margin-left:0}.bar{gap:22px}.bar nav{gap:18px}}
+@media(max-width:650px){.hero h1{font-size:20px}.headtools button .ic{display:none}.headtools button,.case{padding:5px 7px;font-size:13px}.bar nav{gap:8px}.ask textarea{min-height:64px}.hero .headtools{gap:5px}.bar nav button{font-size:14px}}
+
+.browser-note{margin-top:10px;font-size:13px;color:#42675e;line-height:1.65}

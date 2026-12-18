@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>灵感簿 · 澄见</title>
+<link rel="stylesheet" href="book.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<nav class="shell" aria-label="站点导航">
+<a href="../index.html" class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="10"/><path d="M8 17l8-8 8 8M8 24l8-8 8 8"/></svg>澄见</a>
+<a href="../tools.html">所有工具</a>
+<div class="actions">
+<button id="open" type="button">读档</button>
+<input id="file" hidden type="file" accept="application/json,.json">
+<button id="save" type="button">备份 JSON</button>
+<button id="md" type="button">导出 Markdown</button>
+</div>
+</nav>
+</header>
+<main class="shell">
+<div class="hero">
+<div>
+<p class="label">POCKET NOTES　 /　随手记</p>
+<h1>灵感簿<span>。</span></h1>
+<p>先记下这一刻，过几天再把它们串起来。</p>
+</div>
+<svg class="leaves" viewBox="0 0 245 121" aria-hidden="true">
+<path d="M22 109Q90 98 205 22M104 80Q138 54 130 23M150 57Q172 56 193 62M62 99Q84 79 80 62" fill="none" stroke="#5c7252" stroke-width="2"/>
+<path d="M174 41Q192 5 232 13Q227 25 174 41M130 35Q113 30 119 5Q135 8 130 35M155 53Q137 29 167 11Q176 31 155 53M170 58Q204 43 224 69Q193 76 170 58M102 81Q129 68 158 94Q126 101 102 81M80 66Q54 62 57 35Q83 42 80 66M52 102Q76 89 101 115Q77 121 52 102" fill="#718860"/>
+<path d="M175 40l43-22M157 48l6-27M105 81l39 10M174 58l38 6M77 62L62 41M58 102l31 10" fill="none" stroke="#c4ca9d"/>
+<g fill="#c0663f"><circle cx="99" cy="59" r="7"/><circle cx="99" cy="43" r="6"/><circle cx="185" cy="81" r="5"/></g>
+</svg>
+<div class="today"><span id="month"></span><b id="date"></b><small id="weekday"></small></div>
+</div>
+<noscript>请开启 JavaScript 以使用离线记录、检索与存档。</noscript>
+<div id="notice" class="notice" role="status"></div>
+<div class="desk">
+<div class="left">
+<section class="paper write" aria-labelledby="writeTitle">
+<div class="row"><h2 id="writeTitle">记一笔</h2><span id="persist">仅存本浏览器</span></div>
+<form id="writer" autocomplete="off">
+<label for="text" class="sr">笔记正文</label>
+<textarea id="text" rows="4" maxlength="5000" placeholder="一个问题、一句发现，或者今天想做的小事…"></textarea>
+<label class="field"><span>链接</span><input type="url" id="url" maxlength="2048" placeholder="https://… （可选）" spellcheck="false"></label>
+<label class="field"><span>标签</span><input type="text" id="tags" maxlength="340" placeholder="用空格或逗号分开"></label>
+<div class="row finish"><small id="shortcut">Ctrl / ⌘ + Enter</small><button id="cancel" type="button" hidden>取消编辑</button><button class="primary" id="add" type="submit">收进簿子</button></div>
+<p id="error" class="error" role="alert"></p>
+</form>
+</section>
+<section class="review" aria-labelledby="review">
+<div class="row"><h2 id="review">按天回顾</h2><button id="allDates" type="button">全部日期</button></div>
+<div id="days" aria-label="最近七天"></div>
+<label class="dateRow">选择日期 <input id="day" type="date" min="1900-01-01" max="9999-12-31"></label>
+</section>
+</div>
+<section class="right" aria-label="笔记列表">
+<div class="toolbar">
+<div class="tabs"><button type="button" id="mine" aria-pressed="true">我的记录</button><button type="button" id="examples" aria-pressed="false">示例</button></div>
+<label class="search"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l5 5"/></svg><input id="query" type="search" aria-label="搜索正文、日期、链接和标签" placeholder="搜内容、链接或标签" maxlength="180"></label>
+</div>
+<div id="filters" class="filters"></div>
+<p id="demo" hidden>正在查看独立示例。示例可试选，不会写进你的存档。记一笔即可回到自己的簿子。</p>
+<div class="row batch">
+<div class="choices"><button id="choose" type="button">全选结果</button><button id="clear" type="button" hidden>取消选择</button><span id="count" aria-live="polite"></span></div>
+<div class="tools"><button id="weekly" type="button">写周报 ↗</button><button id="journal" type="button">写手记 ↗</button></div>
+</div>
+<p class="hint">勾选后可生成提示词，筛选时会清空选择。内容留在本页，不会自动发送。</p>
+<div id="list"></div>
+<button type="button" id="more" hidden>再看 30 条</button>
+</section>
+</div>
+</main>
+<footer class="shell">
+<p>灵感簿 · 此浏览器独立保存，无账号同步。清理数据、换浏览器或换网址前请备份。</p>
+<p>JSON 备份包含全部个人记录及当前草稿，Markdown 导出全部已保存记录。文件为明文，请妥善保管。</p>
+</footer>
+<dialog id="preview" aria-labelledby="importTitle">
+<div class="row"><h2 id="importTitle">先看看这份存档</h2><button data-close type="button">关闭</button></div>
+<p id="stats"></p><ul id="previewList"></ul><p id="draftPolicy"></p>
+<p class="hint">同编号的不同内容将另存为副本。替换会覆盖现有记录和草稿，建议先备份。</p>
+<p id="loadError" class="error" role="alert"></p>
+<div class="buttons"><button id="replace" type="button">替换当前簿子</button><button class="primary" id="merge" type="button">合并到我的记录</button></div>
+</dialog>
+<dialog id="prompt" aria-labelledby="promptTitle">
+<div class="row"><h2 id="promptTitle">写作提示词</h2><button data-close type="button">关闭</button></div>
+<p class="hint">仅在本页整理。独立链接字段已省略，正文仍可能含网址或私人内容。复制前请检查并删去敏感信息。</p>
+<textarea id="result" rows="12" aria-label="可编辑的写作提示词"></textarea>
+<div class="row"><span id="copyInfo" role="status"></span><button id="copy" type="button" class="primary">复制提示词</button></div>
+</dialog>
+</body>
+</html>

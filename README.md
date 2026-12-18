@@ -3,13 +3,14 @@
 给自己做的一座小站。记录想法、安排一次出门拍摄，或用一组虚构城市诉件练习如何让 AI 给出有依据的回答。
 
 - **个人主页与手记**。原生 HTML 和 CSS，首页不运行脚本。
+- **[回答找错](web/drill/README.md)**。用八道小题练习核对摘要里的数字、单位和前提。在写作台对照同一段原文，看看程序漏掉了什么。
 - **随身工具**。灵感收藏、天气与拍摄时段、文字整理和模型结果比较。浏览器保存的资料可手动导出。
 - **城市研判**。同一组样本分别在浏览器 SQLite 与 Python 后端查询。服务端用 LangGraph 管理暂停和审批，通过 MCP 查询分角色的指引。
 - **实验室**。路灯异常检测、视频分镜和字幕、逐题分类评测。数据和流转规则均为虚构示例。
 
 ## 本地打开
 
-下载源码，进入含 build_browser.py 的目录。只需 Python 3.12 和现代浏览器即可生成静态站。
+下载源码，可直接用浏览器打开 [docs/index.html](docs/index.html)。想自己重建时进入含 build_browser.py 的目录，只需 Python 3.12 和现代浏览器。
 
 ~~~bash
 python build_browser.py dist
@@ -26,7 +27,11 @@ python3.12 -m venv .venv
 .venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8765 --workers 1
 ~~~
 
-访问 http://127.0.0.1:8765/ 。不配置密钥也能使用原有研判流程。云端文字处理需要在服务端配置 DEEPSEEK_KEY_FILE，并由使用者逐次确认。不要把密钥写进网页或提交到仓库。面向多人部署前需增加真实身份认证、权限与数据隔离，演示角色不能替代账号系统。
+访问 http://127.0.0.1:8765/ 。不配置密钥也能使用原有研判流程。可选云端文字处理需要在启动前将服务端环境变量 DEEPSEEK_KEY_FILE 设为仓库外、仅自己可读的密钥文件路径，并由使用者逐次确认。不要把密钥写进网页或提交到仓库。面向多人部署前需增加真实身份认证、权限与数据隔离，演示角色不能替代账号系统。
+
+## 顺着一次请求读代码
+
+先打开「城市研判」，载入示例，查看统计口径与引用。保存待确认任务，刷新后恢复，再重复确认，观察回执编号。浏览器版和后端各自保存进度，换设备前先从对应页面导出 JSON。打开 [样本与查询口径](DATA.md)、[知识库与检索](KNOWLEDGE.md) 和 [AI 写作台](AI_WORKBENCH.md) 查看实验过程。浏览器版使用本地数据，无法调用后端模型。
 
 ## 修改和验证
 
@@ -39,7 +44,8 @@ npm run build --prefix frontend
 python -m pytest -q
 python verify_restart.py
 python verify_editions.py
-node --test web/studio/test.cjs
+node --test web/studio/test.cjs web/write/test.cjs web/pocket/book.test.cjs web/palette/test.cjs web/outside/test.cjs web/drill/test.cjs
+python build_browser.py docs
 ~~~
 
 ## 数据与许可

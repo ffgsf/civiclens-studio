@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾色 · 澄见</title>
+<link rel="stylesheet" href="./palette.css">
+<script defer src="./palette.js"></script>
+</head>
+<body>
+<header class="wrap"><nav><a href="../index.html">澄见</a><span> / </span><a href="../tools.html">工具箱</a><span> / </span>拾色</nav>
+<div class="group"><button id="open">读档</button><button id="save">保存色卡</button></div></header>
+<main class="wrap">
+<section class="intro"><div><h1><i aria-hidden="true"></i>拾色</h1><p>从一张喜欢的照片里，找到一组可以带走的颜色。</p></div>
+<div class="group"><button id="demo">恢复示例</button><button class="primary" id="pick">＋ 选择图片</button></div></section>
+<input type="file" id="picture" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="json" accept=".json,application/json" hidden>
+<div class="sheet">
+<section class="photo">
+<div id="canvas"><img id="preview" alt="清晨，第一班列车驶过河上高架桥" src="../studio/morning.svg"><div id="stripes" hidden aria-label="从存档恢复的色带"></div></div>
+<div class="legend"><strong id="source">清晨，第一班列车</strong><span id="dimensions">正在取色</span></div>
+<p class="small">可拖入 JPG、PNG 或 WebP，最大 12 MB。图片仅在本页读取，不上传也不写进存档。</p>
+</section>
+<section class="tones"><div class="pair"><h2>主色卡</h2><small id="method">最多 5 色</small></div>
+<div id="bands" aria-hidden="true"></div><div id="list"></div>
+<p class="small">选中色块预览文字，点右侧色值复制 HEX。比例按采样点估算。</p></section>
+</div>
+<div class="below">
+<section><div class="pair"><h2>文字对比度</h2><span class="small">WCAG 2.2</span></div>
+<div class="typebox" id="typebox"><div>今天，慢一点。</div><span>让色彩在文字之间留一点呼吸。</span></div>
+<div class="pair field"><label for="ink">文字颜色</label><select id="ink"></select></div>
+<div class="pair result" aria-live="polite"><strong id="ratio">—</strong><span id="grade"></span></div>
+<p class="small">大字指至少 18 磅，或加粗且至少 14 磅。只检查这对纯色。</p>
+</section>
+<section><div class="pair"><h2>画面提示词</h2><span class="small">本地拼写 · 不调用模型</span></div>
+<div class="pair field"><label for="style">创作风格</label><select id="style"><option>旅行海报</option><option>电影静帧</option><option>水彩插画</option><option>极简封面</option></select></div>
+<p id="prompt"></p>
+<div class="group"><button class="primary" id="copy">复制提示词</button><button id="css">导出 CSS 变量</button></div>
+<p class="small">色卡存档包含颜色、比例和预览设置，不含原图与文件名。</p>
+</section>
+</div>
+<footer><details><summary>怎样取色与判定可读性？</summary><p>在最长边不超过 160 像素的采样画布上，忽略不透明度不足一半的点。按 RGB 聚合相近颜色，再按面积排序。若浏览器限制读取示例图，改用人工搭配的示例比例。</p><p>使用两种 sRGB 颜色的相对亮度计算对比度。普通文字 AA 至少 4.5∶1，AAA 至少 7∶1。大字 AA 至少 3∶1，AAA 至少 4.5∶1。判定使用未经四舍五入的数值。</p></details><a href="../tools.html">回到工具箱 ↗</a></footer>
+</main>
+<dialog id="manual"><h2>请手动复制</h2><textarea rows="5" readonly aria-label="复制内容"></textarea><form method="dialog"><button>关闭</button></form></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

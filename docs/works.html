@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>澄见 · AI 应用作品集</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./site.css"></head>
+<body>
+<header><div class="width top"><a class="brand" href="./index.html"><img src="./mark.svg" alt="">澄见 <small>CivicLens</small></a>
+<nav><a href="./index.html">首页</a><a href="./notes.html">手记</a><a href="./tools.html">工具箱</a></nav></div></header>
+<main class="width">
+<section class="hero">
+<div class="lead"><div class="kicker"><i></i> AI 工程作品集 <span>/</span> 主项目 01</div>
+<h1>城市诉件研判</h1>
+<p>江湾街道近 7 天的施工噪声投诉比上期多了多少？<br>从一句提问开始，查数据、核对指引，再由人确认核查单。</p>
+<div class="ctas"><a href="./civic.html" class="primary">打开研判工作台 <b>↗</b></a><a href="./bench.html" class="under">阅读实验报告 →</a></div>
+</div>
+<svg class="map" viewBox="0 0 570 414" role="img" aria-label="江湾街道示意图，城市街区和河道间标出施工工地">
+<defs>
+<pattern id="grid" width="66" height="34" patternUnits="userSpaceOnUse"><path d="M0 0 66 34M0 34 66 0" stroke="#94d4b1" stroke-opacity=".13" fill="none"/></pattern>
+<linearGradient id="wash" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#b5eece"/><stop offset="1" stop-color="#4ca98b"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2=".7" y2=".8"><stop stop-color="#73f6e8"/><stop offset="1" stop-color="#1f9cab"/></linearGradient>
+<g id="tile"><path d="M-62 2 0 33 62 2V10L0 41-62 10Z" fill="#247460"/><path d="M-62 2 0-29 62 2 0 33Z" fill="#7bc6a0" stroke="#abdebc" stroke-width="1.2"/></g>
+<g id="block">
+<path d="M0 12-22 1V-37L0-27Z" fill="#68ad94"/><path d="M0 12 24 0V-39L0-27Z" fill="#35836e"/>
+<path d="M-22-37 2-49 24-39 0-27Z" fill="#e1ffdd"/>
+<path d="M4-20 20-28M4-13 20-21M4-6 20-14M4 1 20-7" stroke="#9cd6ad" stroke-width="2" stroke-dasharray="3 2"/>
+<path d="M-18-28-4-21M-18-20-4-13M-18-12-4-5" stroke="#cef2ca" stroke-width="3" stroke-dasharray="3 2"/></g>
+<g id="tower">
+<path d="M-17 2V-79L1-70V11Z" fill="url(#wash)"/><path d="M1 11 20 2V-79L1-70Z" fill="#296e62"/><path d="M-17-79 2-88 20-79 1-70Z" fill="#e0ffdd"/>
+<path d="M5-65V1M10-68V-2M15-70V-4" stroke="#99d9ad" stroke-width="2.5" stroke-dasharray="4 3"/>
+<path d="M-13-71V-1M-8-68V2M-3-65V4" stroke="#327e69" stroke-width="2" stroke-dasharray="4 3"/>
+</g>
+<g id="tree"><ellipse rx="9" ry="4" fill="#246b55"/><path d="M0 0V-9" stroke="#195342" stroke-width="2"/><ellipse cy="-13" rx="6" ry="10" fill="#36885a"/><ellipse cy="-16" cx="-2" rx="4" ry="7" fill="#b1df72"/></g>
+<g id="garden"><use href="#tree" x="-26"/><use href="#tree" x="-12" y="7"/><use href="#tree" x="11" y="-6"/><use href="#tree" x="24" y="1"/></g>
+</defs>
+<rect width="570" height="414" fill="url(#grid)"/>
+<g transform="translate(288 72)">
+<path d="M-272 133 0-3 272 133V145L0 281-272 145Z" fill="#225e54"/>
+<path d="M-272 133 0-3 272 133 0 269Z" fill="#325f55" stroke="#7fb495"/>
+<path d="M-185 178-91 131Q-75 124-60 128L14 155Q32 161 49 152L197 77 228 93 57 179Q35 190 11 181L-63 154Q-78 148-93 158L-154 194Z" fill="url(#river)"/>
+<path d="M-163 180-80 139 34 175 208 87" fill="none" stroke="#bcf4d4" stroke-width="1.2" stroke-dasharray="6 10"/>
+<g transform="translate(0 30)"><use href="#tile"/><use href="#block"/><use href="#tree" x="23" y="11"/></g>
+<g transform="translate(-68 64)"><use href="#tile"/><use href="#tower" x="-13"/><use href="#tower" x="14" y="8" transform="scale(.8)"/><use href="#tree" x="29" y="5"/></g>
+<g transform="translate(68 64)"><use href="#tile"/><use href="#garden"/></g>
+<g transform="translate(-136 98)"><use href="#tile"/><use href="#block" x="-13"/><use href="#tree" x="16" y="6"/></g>
+<g transform="translate(136 98)"><use href="#tile"/><use href="#block" x="-14"/><use href="#tree" x="18" y="8"/></g>
+<g transform="translate(-204 132)"><use href="#tile"/><use href="#garden"/></g>
+<g transform="translate(0 98)"><use href="#tile"/><path d="M-36 1 0-17 36 1 0 19Z" fill="#f2aa59" stroke="#ffe2a5" stroke-width="3"/>
+<path d="M-24-2V-46M-32-49-24-61 25-21-32-49-24-61M14-26V-9" fill="none" stroke="#ffdb92" stroke-width="3.4" stroke-linejoin="round"/>
+<circle cx="14" cy="-8" r="4" fill="#ee7240"/></g>
+<g transform="translate(204 132)"><use href="#tile"/><use href="#tower" x="-7"/><use href="#block" x="17" y="6" transform="scale(.7)"/></g>
+<g transform="translate(-102 183)"><use href="#tile"/><use href="#tree" x="23" y="7"/><use href="#block" x="-12" y="1"/></g>
+<g transform="translate(136 166)"><use href="#tile"/><use href="#garden"/></g>
+<path d="M-61 183 7 149 18 155-50 189Z" fill="#dcf2ba" stroke="#276758" stroke-width="2"/>
+<g transform="translate(68 200)"><use href="#tile"/><use href="#tower" x="-8"/><use href="#tree" x="17" y="4"/></g>
+<g transform="translate(-14 229)"><use href="#tile"/><use href="#garden"/></g>
+<g fill="none" stroke="#ffdf83"><path d="M-196 164-130 131-65 163 0 131" stroke-width="3" stroke-dasharray="6 5"/><circle cx="-196" cy="164" r="5" stroke-width="3"/><ellipse cy="99" rx="56" ry="28" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M22 83 76-9H102" stroke-width="1.6"/><circle cx="22" cy="83" r="4" fill="#ffdf83"/></g>
+<rect x="97" y="-30" width="128" height="40" rx="8" fill="#ffdf83"/><text x="161" y="-5" fill="#143e37" font-size="15" text-anchor="middle" font-weight="bold">江湾 · 施工噪声</text>
+</g></svg>
+</section>
+<section id="work"><div class="sectionbar"><h2>更多实验</h2><span>可直接操作 · 仅使用模拟数据或自选素材</span></div>
+<div class="projects">
+<a class="project" href="./lab/index.html"><div class="visual dark"><svg viewBox="0 0 360 114" aria-hidden="true"><path d="M28 25H332M28 57H332M28 89H332" stroke="#354355" stroke-dasharray="3 5"/><path d="M28 64 52 55 77 63 101 60 127 65 150 54 173 61 196 27 220 57 242 61 264 54 286 58 309 60 332 51" stroke="#d1f980" fill="none" stroke-width="3"/><circle cx="196" cy="27" r="5" fill="#ffd280"/><circle cx="196" cy="27" r="12" fill="none" stroke="#ffd280"/></svg></div><div class="desc"><small>02　设备数据</small><h3>路灯遥测实验室 <b>↗</b></h3><p>回放传感器读数，调整检测阈值，检查误报和漏报，再把异常带到研判台。</p></div></a>
+<a class="project" href="./studio/index.html"><div class="visual lilac"><svg viewBox="0 0 360 114" aria-hidden="true"><g fill="#6953b6"><rect x="35" y="29" width="62" height="25" rx="5"/><rect x="101" y="29" width="125" height="25" rx="5"/><rect x="230" y="29" width="91" height="25" rx="5"/></g><rect x="35" y="61" width="285" height="23" rx="5" fill="#c2b3fd"/><path d="M43 72H311" stroke="#6b56aa" stroke-width="11" stroke-dasharray="3 3"/><path d="M43 72H311" stroke="#6b56aa" stroke-width="17" stroke-dasharray="2 18"/><path d="M151 17V96" stroke="#e6683e" stroke-width="2"/><path d="M145 15h12l-6 9Z" fill="#e6683e"/></svg></div><div class="desc"><small>03　内容制作</small><h3>镜序分镜台 <b>↗</b></h3><p>从一段口播稿排出分镜，修改时长、预览素材，导出字幕与剪辑清单。</p></div></a>
+<a class="project" href="./bench.html"><div class="visual sand"><svg viewBox="0 0 360 114" aria-hidden="true"><path d="M48 30H312M48 57H312M48 84H312" stroke="#e5cda6" stroke-width="12" stroke-linecap="round"/><path d="M48 30H215M48 57H312M48 84H312" stroke="#bb693b" stroke-width="12" stroke-linecap="round"/><path d="M48 84H312" stroke="#225c4e" stroke-width="12" stroke-linecap="round"/></svg></div><div class="desc"><small>04　模型评测</small><h3>路由实验报告 <b>↗</b></h3><p>逐条比较规则和模型，看一次电梯误派如何改变了分类逻辑和调用次数。</p></div></a>
+</div></section>
+<section id="about"><h2>关于作品集</h2><p>这组实验围绕一座虚构城市展开。把问题拆成可验证的步骤，保留依据，遇到判断不清的情况就请人确认。所有报表均由合成数据或离线实验产生，不连接实际市政系统。</p><a class="under" href="./civic.html">开始一次研判 ↗</a></section>
+</main>
+</body></html>

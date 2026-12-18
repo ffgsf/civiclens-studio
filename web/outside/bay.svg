@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="330" viewBox="0 0 1040 330">
+<defs>
+  <linearGradient id="sky" x1="0" x2=".15" y1="0" y2="1"><stop stop-color="#cde9e6"/><stop offset=".52" stop-color="#ffeac3"/><stop offset="1" stop-color="#fff6d7"/></linearGradient>
+  <linearGradient id="sea" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#95ced0"/><stop offset=".75" stop-color="#5aadb4"/><stop offset="1" stop-color="#268598"/></linearGradient>
+  <linearGradient id="veil"><stop stop-color="#f5f1da"/><stop offset=".19" stop-color="#fbf4dc" stop-opacity=".98"/><stop offset=".56" stop-color="#fbf4dc" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#f38555"/><stop offset="1" stop-color="#ffd080"/></linearGradient>
+  <path id="bird" d="M-13-4q9 1 13 6 6-7 15-6-10 0-15 9-5-7-13-9" fill="#1e4850"/>
+  <path id="leaf" d="M0 0Q-23-52-82-68Q-58-19 0 0Z"/>
+  <g id="bush"><use xlink:href="#leaf"/><use xlink:href="#leaf" transform="rotate(29)"/><use xlink:href="#leaf" transform="rotate(52)"/><use xlink:href="#leaf" transform="rotate(88)"/><use xlink:href="#leaf" transform="rotate(118)"/></g>
+  <g id="boat">
+    <path d="M0 0H56L43 9H12Z" fill="#174855"/>
+    <path d="M27-60V0" stroke="#163b47" stroke-width="2"/><path d="M24-55Q3-33 4-6H24Z" fill="#fff9dc"/>
+    <path d="M30-51L53-5H30Z" fill="#e87143"/><path d="M29-60L44-57 29-53Z" fill="#bf4e35"/>
+    <path d="M4 13h44m-38 5h32m-17 5h16" stroke="#287583" stroke-width="2"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1040v330H0z"/>
+<circle cx="682" cy="107" r="68" fill="#ffedbf" opacity=".8"/><circle cx="682" cy="107" r="59" fill="url(#sun)"/>
+<path d="M352 88q18-10 58-10 14-27 58-21 25-22 49 2 30-2 47 11 55 2 62 11h-88l81 7Zm425-31q52-9 65-27 37-18 65 0 66-4 96 24M571 118l209 2-35 5H562" fill="#fff7da" opacity=".79"/>
+<path d="M256 172 390 140l60 6 77-22 33 8 33-1 52 17 53 8 55-12 45 2 32-10 75-5 37-19 98-16v104H256Z" fill="#9dc2ba"/>
+<path d="m278 163 60 6 99-14 57 8 34-8 53 10 28-2 46 17 112-5 83-28 69-17 41-17 80 4v86H278Z" fill="#649da0"/>
+<path d="M0 186h1040v144H0Z" fill="url(#sea)"/>
+<path d="M615 188h123m-110 8h92m-65 8h35m-53 7h78m-47 7h47m-85 5h34m-24 8h59m-39 8h25m-47 8h24m18 5h30m-68 6h47m-15 4h18m-55 9h24" stroke="#ffdf9d" stroke-width="3"/>
+<path d="M397 200h145m-116 7h92m207-11h84m-69 17h134M564 229h32m-96 17h87m-157 36h116m149-2h84m-188 19h82m-101 15h69m66-62h103" fill="none" stroke="#daf7df" stroke-width="2" opacity=".64"/>
+<g transform="translate(836 122)">
+  <path d="M0 80 19 2h15l15 78" fill="#fff8da"/><path d="m33 2 16 78H34Z" fill="#d9c79f"/>
+  <path d="M7 52h36l-4-16H11ZM14 20h22l-2-18H19Z" fill="#d8593c"/>
+  <path d="M10 1h31V6H10ZM15-4v-21h22v21Z" fill="#2a5250"/>
+  <path d="M19-20h5v12h-5zm10 0h5v12h-5z" fill="#ffcb72"/>
+  <path d="M10-24 26-38l16 14Z" fill="#c25035"/><path d="M26-37v-8M8 0v-8h35v8" stroke="#2a5250" stroke-width="2" fill="none"/>
+  <path d="M23 67h7v13h-7zM23 26h6v7h-6z" fill="#254f53"/>
+</g>
+<path d="m758 216 37-10 13-13 47-6 37-13 19-30 35-8 19-20 46-6 29-9v163l-124-26-38-20-45-2Z" fill="#39797a"/>
+<path d="M849 218q37-24 77-35t114-48v136Z" fill="#23615f"/>
+<path d="M787 225h97m-76 8h29m-115 50h82m-187 19h37" stroke="#e1edd4" stroke-width="2"/>
+<use xlink:href="#boat" x="550" y="243"/><use xlink:href="#boat" transform="translate(724 210) scale(.42)"/>
+<use xlink:href="#bird" transform="translate(713 42) rotate(8)"/><use xlink:href="#bird" transform="translate(763 66) rotate(-12) scale(.65)"/><use xlink:href="#bird" transform="translate(739 88) scale(.46)"/><use xlink:href="#bird" transform="translate(523 107) scale(.6)"/>
+<path d="M768 330q84-67 167-72 39-50 105-46v118Z" fill="#225856"/>
+<g fill="#154c4c"><use xlink:href="#bush" transform="translate(1001 301) scale(1.23)"/><use xlink:href="#bush" transform="translate(930 325) scale(.85)"/><use xlink:href="#bush" transform="translate(817 341) scale(.68)"/></g>
+<g fill="#427963"><use xlink:href="#bush" transform="translate(948 340) rotate(-15) scale(.72)"/><use xlink:href="#bush" transform="translate(779 349) scale(.54)"/></g>
+<path d="M0 0h1040v330H0z" fill="url(#veil)"/>
+</svg>

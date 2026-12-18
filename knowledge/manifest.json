@@ -1,0 +1,7 @@
+[
+  {"key":"route","file":"dispatch-v1.md","date":"2026-01-01","version":"v1.0","scope":"operator"},
+  {"key":"route","file":"dispatch-v2.md","date":"2026-11-01","version":"v2.0","scope":"operator"},
+  {"key":"evidence","file":"intake.md","date":"2026-09-20","version":"v1.1","scope":"operator"},
+  {"key":"metric","file":"metrics.md","date":"2026-12-01","version":"v1.2","scope":"operator"},
+  {"key":"escalation","file":"review.md","date":"2026-12-05","version":"v1.0","scope":"supervisor"}
+]

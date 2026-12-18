@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>镜序 · 智能分镜台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="story.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="back" href="../index.html"><span data-icon="grid"></span>回到作品站</a>
+  <div class="brand"><span class="logo" data-icon="frames"></span><strong>镜序</strong><span>智能分镜台</span></div>
+  <div class="tools">
+    <button id="guide" class="ghost" title="操作说明"><span data-icon="help"></span>说明</button>
+    <button id="shelf"><span data-icon="folder"></span>存档 / 读档</button>
+    <button id="export" class="solid"><span data-icon="download"></span>导出</button>
+  </div>
+</div></header>
+<main class="wrap">
+ <div class="topline"><h1>分镜工作台</h1><span class="secondary">规则拆镜与计时 · 素材仅在浏览器内试配</span><span id="persist" class="muted"></span></div>
+ <div class="grid">
+  <section class="panel writer">
+   <div class="row"><h2><span data-icon="script"></span>创作脚本</h2><button class="link" id="example">载入示例</button></div>
+   <div class="project"><label>主题<input id="title" maxlength="60" placeholder="例如，夏夜的滨江步道"></label><label>画幅<select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label></div>
+   <label class="script"><span class="row">旁白脚本<small id="chars"></small></span><textarea id="script" maxlength="5000" placeholder="输入中文旁白。句号、问号和换行可拆分镜头。" spellcheck="false"></textarea></label>
+   <div class="settings"><label>风格<select id="style"></select></label><label><span class="row">配音语速<output id="speedVal"></output></span><input id="speed" type="range" min="2" max="7" step="1" aria-label="每秒字数"></label></div>
+   <button class="solid wide" id="split"><span data-icon="cut"></span>生成分镜清单</button>
+   <div id="draft" class="small">调整脚本后重新拆镜，原有分镜可撤销恢复。</div>
+  </section>
+  <section class="panel monitor">
+   <div class="row"><h2><span data-icon="preview"></span>字幕预览</h2><div class="videoTools"><button class="link" id="clearMedia" hidden>移除素材</button><button class="link" id="loadMedia"><span data-icon="upload"></span>试配素材</button></div></div>
+   <div class="stage" id="stage">
+     <div id="screen">
+       <div class="art" id="art"><img id="scene" alt="" src="morning.svg" draggable="false"></div>
+       <video id="movie" playsinline preload="metadata" hidden></video>
+       <img id="photo" hidden alt="本地图片预览">
+       <div class="vignette"></div>
+       <div class="screenBar"><span id="shotTag"></span><span id="medium">示例插画</span></div>
+       <div id="subtitle"></div>
+     </div>
+   </div>
+   <div class="control">
+    <div class="playGroup"><button class="round" id="previous" title="上个镜头" aria-label="上个镜头" data-icon="prev"></button><button class="round mainPlay" id="play" aria-label="播放预览" data-icon="play"></button><button class="round" id="next" title="下个镜头" aria-label="下个镜头" data-icon="next"></button></div>
+    <span class="clock"><b id="current"></b><span id="total"></span></span>
+    <div class="playGroup"><button class="round" id="repeat" data-icon="repeat" title="循环播放" aria-label="循环播放" aria-pressed="false"></button><button class="textToggle" id="cc" aria-pressed="true" title="字幕开关" aria-label="字幕开关">CC</button></div>
+   </div>
+   <input type="range" id="scrub" aria-label="播放位置" min="0" value="0" step="1">
+   <div class="small mediaHint" id="mediaInfo">示例插画用于核对字幕节奏。可选本地视频、图片或音频试配。</div>
+  </section>
+ </div>
+ <section class="panel timeline">
+  <div class="row"><h2><span data-icon="timeline"></span>镜头时间线</h2><div class="summary"><span id="counts"></span><strong id="length"></strong></div></div>
+  <div class="trackScroller"><div class="trackBody" id="trackBody">
+   <div id="ticks"></div><div id="clips"></div><canvas id="wave" hidden aria-label="导入音频的波形图"></canvas><div id="needle"></div>
+  </div></div>
+  <div class="row below"><span class="muted">点选镜头跳转，时间按分镜时长顺排。</span><button id="undo" class="link" disabled><span data-icon="undo"></span>撤销上次编辑</button></div>
+ </section>
+ <section class="panel shotlist">
+  <div class="row"><h2><span data-icon="list"></span>分镜清单</h2><button id="append"><span data-icon="add"></span>添加镜头</button></div>
+  <div class="listHeader"><span>镜号 / 入点</span><span>景别 / 秒数</span><span>配音与字幕</span><span>画面提示词</span><span>顺序</span></div>
+  <div id="shots"></div>
+ </section>
+ <footer><span>镜序 · 个人作品实验室</span><span>规则辅助排版与计时，不调用生成模型。导出文件不包含本地媒体。</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogHead"><h2 id="dialogTitle"></h2><button class="round" id="close" data-icon="close" aria-label="关闭"></button></div><div id="dialogBody"></div>
+<input type="file" id="projectInput" hidden accept=".json,application/json">
+</dialog>
+<input type="file" id="mediaInput" hidden accept="video/*,audio/*,image/jpeg,image/png,image/webp">
+<div role="status" id="toast" hidden></div>
+</body></html>

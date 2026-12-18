@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e25">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>夜巡 · 路灯遥测实验室</title>
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header>
+<div class="shell nav">
+<a href="../index.html" class="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>返回作品集</a>
+<div class="brand"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M1 11h8l4-8 6 15 4-10 3 3h7"/></svg>夜巡<span> / LAMP LAB</span></div>
+<div class="actions">
+<button id="export" type="button">导出存档</button>
+<button id="load" type="button">读档</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+</div>
+</header>
+<main class="shell">
+<div class="intro">
+<div>
+<h1>路灯遥测实验室</h1>
+<p>切换故障情景，观察电流与照度，再调节阈值比较误报和漏报。</p>
+</div>
+<span class="sim"><i></i>模拟数据 · 无硬件连接</span>
+</div>
+<noscript>请启用 JavaScript 运行本地模拟器。</noscript>
+<div id="notice" role="status"></div>
+<div class="desk">
+<section class="panel config" aria-labelledby="config">
+<div class="row"><h2 id="config">实验设置</h2><b class="tag">01 / INPUT</b></div>
+<div class="field">
+<label for="device">路灯设备</label>
+<select id="device">
+<option value="L07">L07　江湾街道</option>
+<option value="L12">L12　青禾街道</option>
+<option value="L18">L18　星湖街道</option>
+<option value="L23">L23　云栖街道</option>
+<option value="L31">L31　长风街道</option>
+</select>
+</div>
+<div class="field">
+<label for="mode">故障情景</label>
+<select id="mode">
+<option value="mixed">混合故障</option>
+<option value="dim">轻微衰减</option>
+<option value="power">短时断电</option>
+<option value="flicker">间歇闪烁</option>
+<option value="normal">正常波动</option>
+</select>
+</div>
+<div class="field threshold">
+<div class="row"><label for="limit">报警阈值</label><output for="limit" id="cut">4.5</output></div>
+<input type="range" min="1" max="8" step="0.1" value="4.5" id="limit" aria-describedby="help">
+<div class="row minor"><span>1.0　敏感</span><span>谨慎　8.0</span></div>
+</div>
+<div class="explain" id="help">
+<b>前 21 分钟作为参照</b>
+<p>任一通道的偏离分数达到阈值即报警。阈值越高，报警越少，也越容易漏掉轻微异常。</p>
+</div>
+<button class="reset" id="reset" type="button">恢复初始设置</button>
+</section>
+<section class="panel scope" aria-labelledby="scope">
+<div class="row"><h2 id="scope">双通道波形</h2><div class="legend"><span><i class="truth"></i>标注故障</span><span><i class="alarm"></i>检测报警</span></div></div>
+<div class="meters">
+<div class="amp"><span>电流</span><strong id="amp">—</strong><small>A</small></div>
+<div class="lux"><span>照度</span><strong id="lux">—</strong><small>lx</small></div>
+<div class="z"><span>偏离分数</span><strong id="score">—</strong></div>
+</div>
+<figure>
+<svg id="plot" role="img" aria-labelledby="caption" preserveAspectRatio="none"></svg>
+<figcaption id="caption" class="sr">两小时双通道时序图。按分钟采样，当前读数列在上方。使用下方时间滑块逐点查看。</figcaption>
+</figure>
+<div class="controls">
+<button id="play" type="button" class="primary">播放</button>
+<time id="clock">19:55</time>
+<input id="seek" type="range" min="0" max="119" step="1" value="55" aria-label="回放时刻">
+<select id="speed" aria-label="回放速度">
+<option value="1">1×</option>
+<option value="2">2×</option>
+<option value="5">5×</option>
+</select>
+<button id="next" type="button">下段报警</button>
+</div>
+<div class="row minor caption"><span>每分钟 1 点 · 共 120 点</span><span>1× 每秒回放 1 分钟</span></div>
+</section>
+<section class="panel now" aria-labelledby="now">
+<div class="row"><h2 id="now">当前采样</h2><span id="badge">—</span></div>
+<p id="why"></p>
+<a id="handoff" href="../civic.html?from=lab&amp;street=江湾街道">去澄见核查 <span aria-hidden="true">↗</span></a>
+<p class="minor">仅传街道名称，不提交工单。</p>
+</section>
+<section class="panel compare" aria-labelledby="compare">
+<div class="row"><h2 id="compare">误报与漏报</h2><span class="minor">整段 120 分钟 · 按采样点计</span></div>
+<table>
+<thead><tr><th scope="col">方案</th><th scope="col">命中</th><th scope="col">误报</th><th scope="col">漏报</th><th scope="col">精确率</th><th scope="col">召回率</th></tr></thead>
+<tbody>
+<tr id="reference"><th scope="row">固定 3.0</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr id="current"><th scope="row">当前 4.5</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+<p id="difference" aria-live="polite"></p>
+</section>
+</div>
+<details class="panel notes">
+<summary>实验原理与复现方法</summary>
+<div class="methods">
+<div><h3>01　模拟信号</h3><p>每盏灯的额定电流、照度和随机种子固定。正弦波、背景噪声及偶发扰动叠加成正常信号，再注入已知故障。标签只参与评分。切换设备可复现实验，所有读数均为合成。</p></div>
+<div><h3>02　检测分数</h3><p>取当前点之前 21 个值的中位数 m，再取这 21 个值与 m 之差的绝对值的中位数 MAD。每路分数为 |当前值 − m| ÷ max(1.4826 × MAD, 噪声下限)。电流下限 0.012 A，照度下限 0.7 lx。取两路较大值判断。</p></div>
+<div><h3>03　如何解释</h3><p>精确率 = 命中 ÷ 报警，召回率 = 命中 ÷ 标注故障。分母为零时显示“—”。开头另有 21 分钟正常预热数据。持续故障超过半个窗口时，基线可能漂移。分数表示偏离程度，不能单凭分数诊断损坏原因。</p></div>
+<div><h3>04　存档与回放</h3><p>浏览器允许时，自动记住上次设置。跨设备使用请导出 JSON，文件记录设备、情景、阈值、回放位置和速度，读档会暂停。点击波形或拖动时间滑块逐点检查。下段报警会跳到下一段连续报警的首点，到结尾后回绕。</p></div>
+</div>
+</details>
+</main>
+<footer class="shell"><span>夜巡 · 离线遥测实验</span><span>SIM / 2 CH　·　120 MIN</span></footer>
+</body>
+</html>

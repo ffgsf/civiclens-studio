@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写作台 · 澄见</title><link rel="stylesheet" href="write.css"><link rel="icon" href="../mark.svg"><script defer src="logic.js"></script><script defer src="../drill/lesson.js"></script><script defer src="write.js"></script></head>
+<body><header><div class="wrap nav"><a href="../index.html" class="logo"><img src="../mark.svg" alt="" width="32" height="32">澄见</a><a href="../tools.html">所有工具</a><button id="save">存档</button><button id="open">读档</button></div></header>
+<main class="wrap">
+<div class="heading"><div><p class="over">WRITING DESK　/　01</p><h1>写作台</h1><p>写下原文，选一个任务。可以带走提示词，也可以对照两版回答。</p></div><div id="state">离线可用</div></div>
+<div class="modes" id="modes" role="group" aria-label="写作任务"></div>
+<div class="paper">
+<section><div class="line"><h2><i>01</i> 原文</h2><button class="text" id="sample">换成示例</button><button class="text" id="clear">清空</button></div>
+<label class="sr" for="source">要处理的文字</label><textarea id="source" maxlength="1800" rows="9" placeholder="输入一段文字。请勿填写个人信息、密钥或公司内部材料。"></textarea><div class="line muted"><span>素材仅在本页编辑</span><output id="chars"></output></div>
+<div class="bar"><button class="act" id="build">整理提示词</button><button id="local">提取原句</button></div>
+<div class="cloud"><h3>用 DeepSeek 直接生成</h3><p id="budget"></p>
+<div id="cloudForm" hidden><label><input type="checkbox" id="agree">本次同意将上述原文和任务说明发送给 DeepSeek，可能产生费用。</label>
+<button id="send" disabled>生成到 A</button></div>
+</div></section>
+<section><div class="line"><h2><i>02</i> <span id="outTitle">提示词</span></h2><button id="copy">复制</button></div>
+<pre id="result" tabindex="0"></pre><div class="line foot"><span class="muted" id="resultInfo">可直接复制给其他模型</span><button id="toA">放到 A</button><button id="toB">放到 B</button></div>
+</section></div>
+<section class="compare"><div class="line"><h2><i>03</i> 两版对照</h2><button id="swap">交换 A / B</button><button id="export">导出 Markdown</button></div>
+<p>把两个模型的回复分别粘贴进来。下方会列出原文中需要核对的数字，不会自动判断哪版正确。</p>
+<div class="twins"><div><label for="a">版本 A</label><textarea id="a" rows="6" maxlength="8000" placeholder="第一版回答"></textarea><p id="aStats"></p></div>
+<div><label for="b">版本 B</label><textarea id="b" rows="6" maxlength="8000" placeholder="第二版回答"></textarea><p id="bStats"></p></div></div>
+<label for="verdict">保留哪一版，为什么？</label><input id="verdict" placeholder="例如，A 更简洁，B 保留了全部数字，采用 B 的第二段。" maxlength="300">
+</section>
+<p id="msg" role="status" aria-live="polite"></p>
+<footer>工作台不会自动保存原文，需要保留时请点「存档」。<a href="../drill/index.html">练习回答找错</a> · <a href="../tools.html">返回工具箱 →</a></footer>
+</main>
+<dialog id="vault"><div class="line"><h2>写作存档</h2><button id="close">关闭</button></div><p>保存正文、选择的任务、结果和比较笔记。不会保存发送授权。</p>
+<label for="name">存档名</label><input id="name" maxlength="48" placeholder="输入名称"><div class="bar"><button class="act" id="persist">另存到此浏览器</button><button id="json">导出当前 JSON</button><button id="import">导入 JSON</button><input hidden type="file" id="file" accept=".json,application/json"></div>
+<p id="tip" role="status"></p><div id="saved"></div></dialog>
+</body></html>

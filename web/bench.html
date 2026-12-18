@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路由实验报告 · 澄见</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./site.css"><script defer src="./bench-data.js"></script><script defer src="./bench.js"></script></head>
+<body><header><div class="width top"><a class="brand" href="./index.html"><img src="./mark.svg" alt="">澄见 <small>CivicLens</small></a><nav><a href="./index.html">作品集</a><a href="./civic.html">研判工作台 ↗</a></nav></div></header>
+<main class="width report"><section><div class="flag">实验 04　/　主题分类　·　2026.12.17</div>
+<h1>同样答对 30 题，能少调几次模型？</h1>
+<p>30 个手工编写的城市问句，目标是选对六类诉件之一，或识别为范围外。对比同一台电脑上三条处理路径，按需调用比每次优先尝试模型少了 13 次推理。</p>
+<div class="projects" id="scores"></div>
+<p class="quiet">离线记录 · Windows CPU，Qwen2.5-1.5B-Instruct Q4_K_M，先预热再测任务解析。模型优先仍有 2 题被范围规则提前拦下。这里的耗时只计分类环节，不含检索、工具和网络请求。数据没有经过独立盲测，不能推断上线效果或 DeepSeek 表现。</p></section>
+<section class="case"><div class="flag">失败复盘　/　错误分派风险</div><h2>“小区电梯里一片漆黑，是哪组负责？”</h2>
+<p>第一版模型优先策略把这条问题归入路灯故障，30 题中答对 29 题。电梯不在道路照明的业务范围内。加入场所和照明线索的联合判断后，程序在请求模型之前暂停，提示用户核实设施类型。相同题目回归通过，下一步要用未见过的场所说法验证。</p></section>
+<section><div class="line"><h2>逐条核对</h2><span class="quiet" id="count" aria-live="polite"></span></div><div class="filters" role="group" aria-label="筛选样本">
+<button data-filter="all" aria-pressed="true">全部</button><button data-filter="miss" aria-pressed="false">规则错误</button><button data-filter="fix" aria-pressed="false">修复前错误</button><button data-filter="calls" aria-pressed="false">按需调用</button><input id="search" aria-label="搜索问题" placeholder="搜索问题或预期类型"></div><div id="rows"></div></section>
+<section class="audit"><h2>这份报告能说明什么？</h2><p>先写下预期类别，再运行规则、模型优先和按需调用三种策略。分类命中按预测等于标注计算。P95 取耗时升序第 29 项。一次计时容易受机器负载影响。要评估最终业务结果，还要核对 SQL、证据、是否应该追问、审批和回执。研判工作台的检索评测使用另一组问题。</p></section>
+<footer><a class="under" href="./civic.html">打开研判工作台，查看真实执行轨迹 →</a></footer></main></body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>出门手帐 · 七日旅行天气与拍摄计划</title>
+<link rel="stylesheet" href="outside.css">
+<script defer src="forecast.js"></script>
+<script defer src="outside.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <nav><a href="../index.html">作品站</a><span>/</span><a href="../tools.html">工具箱</a></nav>
+  <div class="brand"><span data-icon="compass"></span>出门手帐</div>
+  <div class="files"><button id="load"><span data-icon="folder"></span>读档</button><button id="save"><span data-icon="save"></span>存档</button></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main class="wrap">
+  <div class="searchbar">
+    <div class="search">
+      <label for="place"><span data-icon="pin"></span>目的地</label>
+      <select id="place"></select>
+      <button class="primary" id="forecast">查询七日预报</button>
+      <button id="more" aria-expanded="false" aria-controls="finder">其他城市</button>
+    </div>
+    <button class="text" id="demo">载入厦门示例</button>
+  </div>
+  <form id="finder" hidden>
+    <div class="row"><input type="search" id="keyword" aria-label="城市名" placeholder="城市名或拼音，如 Quanzhou" minlength="2" maxlength="60" required><button id="find" type="submit">搜索城市</button></div>
+    <small>候选城市由 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> 提供，地名源自 <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>。选择后再点查询。</small>
+    <div id="results"></div>
+  </form>
+  <div class="privacy">不申请定位。点击查询或搜索时，浏览器会把城市坐标或搜索词发给 Open-Meteo。<br>目的地和兴趣会暂存在此浏览器，跨设备请下载 JSON。<span id="persist"></span></div>
+  <div id="notice" role="status" hidden></div>
+  <section class="cover">
+    <div class="coverInfo">
+      <div class="eyebrow"><span id="source"></span><span id="date"></span></div>
+      <h1 id="city"></h1>
+      <div class="lead"><span id="today"></span><b id="degrees"></b></div>
+      <div class="sunTimes">
+        <span><span data-icon="rise"></span>日出 <b id="rise"></b></span>
+        <span><span data-icon="set"></span>日落 <b id="set"></b></span>
+      </div>
+      <p id="stamp"></p>
+    </div>
+    <div class="print" aria-hidden="true">FIELD NOTES &nbsp; / &nbsp; 07</div>
+  </section>
+  <div class="meta"><span id="timezone"></span><span><span id="credit"></span><span id="attribution" hidden><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></span></span></div>
+  <section class="week">
+    <div class="sectionHead"><h2>七日天气</h2><small>点击日期切换 · 高低温与日最高降水概率</small></div>
+    <div id="days" aria-label="七天趋势"></div>
+  </section>
+  <section class="slots">
+    <div class="sectionHead"><h2>挑个时间出门</h2>
+      <div class="choices" id="pref" role="group" aria-label="时段偏好">
+        <button data-key="any">全天</button><button data-key="am">上午</button><button data-key="pm">下午</button>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="medal" data-icon="camera"></span><div><h3>拍照</h3><b id="photo"></b><p id="photoInfo"></p></div></article>
+      <article class="card walk"><span class="medal" data-icon="walk"></span><div><h3>散步</h3><b id="walk"></b><p id="walkInfo"></p></div></article>
+    </div>
+    <details><summary>这些时间是怎么选的？</summary>
+    <p>只看 05 时至 21 时内、完全落在日照区间的整小时。查询预报时略过在获取时间前已开始的时段。只保留结束时天气代码为晴到阴、该小时降水概率低于 50%、起始风速不超过 26 km/h 的候选，缺失关键值则跳过。</p>
+    <p>拍照优先靠近日出或日落、云量适中的时段，要求云量不超过 85%，时段中点距日出或日落不超过 150 分钟。散步在 8 至 31°C 中优先选接近 21°C 的时段，并尽量与拍照错开。阈值来自个人偏好。两项都不评估安全性，也不保证天气或光线。</p>
+    </details>
+  </section>
+  <section class="hourly panel">
+    <div class="sectionHead"><h2>逐小时读天气</h2><div class="legend"><span>气温 °C</span><span>降水概率 %</span></div></div>
+    <div id="hourText" aria-live="polite"></div>
+    <div class="chartScroll"><div id="chart"></div></div>
+    <label class="scrub">查看整点<input id="hour" type="range" min="0" max="23" step="1"><output id="hourLabel"></output></label>
+    <p class="caption">降水概率对应整点之前的一小时。气温、风速与云量为整点值。缺测值以短横线表示。</p>
+  </section>
+  <section class="notes panel">
+    <div class="sectionHead"><h2>写一页行程</h2>
+      <div class="choices" id="mode" role="group" aria-label="文本用途">
+        <button data-key="plan">旅行计划</button><button data-key="prompt">拍摄提示词</button>
+      </div>
+    </div>
+    <label for="interest">这次想看什么？</label>
+    <input type="text" id="interest" maxlength="140" placeholder="例如，老街里的早餐铺、午后的树影" autocomplete="off">
+    <textarea id="output" rows="8" readonly aria-label="行程文本"></textarea>
+    <div class="end"><small>本地模板生成，可自行粘贴到 AI 助手。复制前请检查私人信息。</small>
+      <button id="copy" class="primary"><span data-icon="copy"></span>复制文本</button></div>
+    <div id="copyInfo" aria-live="polite"></div>
+  </section>
+  <p class="limit">时段仅供创作和行程构思。预报会变化，请自行核对目的地的最新天气、预警和开放信息。</p>
+</main>
+<footer class="wrap">
+  <div>出门手帐 · 个人非商业练习<br>海岸插画为原创装饰，与所选地点无关。</div>
+  <div>联网天气由 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> 提供，地名搜索基于 <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a>。<br>
+    按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 中文转述、取整并筛选时段。
+    <a href="https://open-meteo.com/en/terms" target="_blank" rel="noreferrer">服务条款</a>
+  </div>
+</footer>
+</body></html>

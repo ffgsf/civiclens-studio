@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回答找错 · 澄见</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="./drill.css">
+<script defer src="./lesson.js"></script><script defer src="./drill.js"></script></head>
+<body><header><a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">澄见</a>
+<nav><a href="../notes.html">手记</a><a href="../works.html">作品</a><a href="../tools.html">工具箱</a></nav></header>
+<main>
+<div class="headline"><div><div class="label"><span></span> 阅读练习　/　摘要核对</div><h1>回答找错<span>。</span></h1>
+<p>先读原文，选出证据充分的一版。每道题只有一个正确选项。</p></div>
+<svg class="ink" role="img" aria-label="一支铅笔圈出原句" viewBox="0 0 240 132">
+<g transform="rotate(-6 125 65)"><path fill="#e6ecdc" d="M29 19H186V121H29Z"/>
+<path d="M43 6H199V108H43Z" fill="#fffef9" stroke="#b9c7b6"/>
+<path d="M61 27h60m-60 18h119M61 63h102M61 81h121" stroke="#799c87" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 61h54" stroke="#ffcc67" stroke-opacity=".8" stroke-width="14"/>
+<path d="M140 52c-20-4-62-1-60 11s65 13 77 2-18-16-25-15" fill="none" stroke="#b44827" stroke-width="2.2"/></g>
+<g transform="rotate(-38 185 49)"><path fill="#184d42" d="M141 39h95v16h-95z"/><path fill="#49816a" d="M140 42h89v4h-89z"/>
+<path fill="#efca89" d="m141 39-20 8 20 8z"/><path fill="#183930" d="m129 44-8 3 8 3z"/><path stroke="#f2c573" stroke-width="4" d="M224 39v16"/></g></svg>
+</div>
+<section class="sheet" aria-label="练习">
+<div class="strip"><div id="steps" role="group" aria-label="跳到指定题目"></div><span id="meter"></span></div>
+<div class="paper">
+<div class="kicker" id="no"></div><h2 id="title" tabindex="-1"></h2><p id="source"></p>
+</div>
+<div class="answers" id="answers"><button id="a"><b>A</b><span id="ta"></span><em></em></button><button id="b"><b>B</b><span id="tb"></span><em></em></button></div>
+<div id="result" aria-live="polite" aria-atomic="true">
+<div id="reveal" hidden><h3 id="verdict"></h3><p id="why"></p>
+<div class="rule"><strong>可以这样提醒 AI</strong><p id="rule"></p></div>
+<div class="actions"><a id="write" href="../write/index.html">在写作台对照两版 ↗</a><button id="copy">复制练习提示词</button></div>
+<textarea id="manual" readonly hidden rows="5" aria-label="可手动复制的提示词"></textarea></div></div>
+<div class="actions progress"><span id="stats"></span><div><button id="review">重练错题</button><button id="next" class="primary">下一题 →</button></div></div>
+</section>
+<aside><p id="state">进度只保存在此浏览器。所有例子均为虚构，无需联网。</p><button id="reset">重新开始</button></aside>
+<noscript>请启用浏览器的 JavaScript，再打开本页。</noscript>
+</main><footer><a href="../tools.html">← 返回工具箱</a><a href="../bench.html">看看程序的错题 →</a></footer></body></html>
