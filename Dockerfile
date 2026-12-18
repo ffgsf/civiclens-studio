@@ -6,6 +6,7 @@ RUN python -m pip install --no-cache-dir -r requirements-lock.txt && useradd --s
 COPY *.py ./
 COPY web/ web/
 COPY knowledge/ knowledge/
+COPY skills/ skills/
 USER civic
 EXPOSE 8765
 CMD ["python","-m","uvicorn","app:app","--host","0.0.0.0","--port","8765","--workers","1"]

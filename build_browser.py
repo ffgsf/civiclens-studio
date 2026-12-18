@@ -43,11 +43,15 @@ for name,content in assets.items():
 shutil.copyfile(WEB/'home.html',out/'index.html')
 for name in ('site.css','bench.html','bench.js','bench-data.js','works.html','notes.html','journal.css','tools.html','tools.css'):
     shutil.copyfile(WEB/name, out/name)
-for folder in ('studio','lab','write','pocket','outside','palette','drill'):
+for folder in ('studio','lab','write','pocket','outside','palette','drill','agent','create','play','signal'):
     for f in (WEB/folder).iterdir():
         if f.suffix in ('.html','.css','.js','.svg'):
             (out/folder).mkdir(exist_ok=True)
             shutil.copyfile(f,out/folder/f.name)
+for name in ('create/harbor.png','create/film/movie.mp4','create/film/README.md','create/film/render.py',
+             'play/README.md','signal/README.md'):
+    (out/name).parent.mkdir(exist_ok=True,parents=True)
+    shutil.copyfile(WEB/name,out/name)
 if opt.standalone:
     def uri(k):
         return 'data:image/svg+xml;base64,'+b64encode(assets[k].encode()).decode()

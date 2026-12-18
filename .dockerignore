@@ -5,5 +5,7 @@
 !web/**
 !knowledge/
 !knowledge/**
+!skills/
+!skills/**
 **/__pycache__/
 **/*.pyc

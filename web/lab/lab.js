@@ -1,4 +1,5 @@
 "use strict";
+(()=>{
 // 所有设备、事件与读数均为合成。场景标签只用于评分和叠加显示。
 const devices={
   L07:{street:"江湾街道",amp:.72,lux:44,seed:7},
@@ -261,4 +262,11 @@ function startLab(){
     }).observe(plot);
   }else window.addEventListener("resize",draw);
 }
-if(typeof document!=="undefined") startLab();
+// The agent only uses this deterministic experiment. Never open a saved lab on its page.
+const api=Object.freeze({samples,detect,evaluate,devices:Object.keys(devices)});
+if(typeof module!=="undefined"&&module.exports)module.exports=api;
+else {
+  globalThis.LampMath=api;
+  if(typeof document!=="undefined"&&document.getElementById("plot")&&document.getElementById("seek"))startLab();
+}
+})();

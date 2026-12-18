@@ -134,4 +134,13 @@ function run(payload:Bag){
   }})
   return new Response(stream)
 }
-Object.assign(window,{CivicBrowser:{api,run}})
+// Keep the assistant read-only. Opening it never creates a saved civic run.
+async function observe(name:string,topic:string,street:string,days:number) {
+  if (!Object.hasOwn(data.topics,topic) || (street && !data.streets.includes(street)) ||
+      !Number.isInteger(days) || days<1 || days>30) throw Error('请检查统计条件')
+  const engine=await ready
+  if(name==='query_tickets')return engine.stats(topic,street,days)
+  if(name==='search_guides')return {hits:engine.search(data.topics[topic]+' 转给谁 反馈时限','operator',false,topic).slice(0,3)}
+  throw Error('此工具未开放')
+}
+Object.assign(window,{CivicBrowser:{api,run,observe}})

@@ -3,6 +3,8 @@
 给自己做的一座小站。记录想法、安排一次出门拍摄，或用一组虚构城市诉件练习如何让 AI 给出有依据的回答。
 
 - **个人主页与手记**。原生 HTML 和 CSS，首页不运行脚本。
+- **[澄见助手](AGENT.md)**。8 项技能、16 个操作，支持观察计划、按步执行、失败重试、存档恢复。浏览器内有规则选路，可选本机千问。学习课在 docs/agent/guide.html。
+- **灯塔邮差创作工坊**。原创插画、12 秒动画、两款小游戏，见 docs/create/index.html。包含[渲染脚本教程](web/create/film/README.md)、[接信游戏教程](web/play/README.md)与[记忆游戏教程](web/signal/README.md)。
 - **[回答找错](web/drill/README.md)**。用八道小题练习核对摘要里的数字、单位和前提。在写作台对照同一段原文，看看程序漏掉了什么。
 - **随身工具**。灵感收藏、天气与拍摄时段、文字整理和模型结果比较。浏览器保存的资料可手动导出。
 - **城市研判**。同一组样本分别在浏览器 SQLite 与 Python 后端查询。服务端用 LangGraph 管理暂停和审批，通过 MCP 查询分角色的指引。
@@ -43,6 +45,9 @@ npm run check --prefix frontend
 npm run build --prefix frontend
 python -m pytest -q
 python verify_restart.py
+python build_skills.py --check
+node web/agent/eval.cjs --strict
+node --test web/agent/core.test.cjs web/agent/tools.test.cjs web/play/test.cjs web/signal/test.cjs
 python verify_editions.py
 node --test web/studio/test.cjs web/write/test.cjs web/pocket/book.test.cjs web/palette/test.cjs web/outside/test.cjs web/drill/test.cjs
 python build_browser.py docs

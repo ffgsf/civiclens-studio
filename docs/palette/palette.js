@@ -105,6 +105,9 @@
     module.exports={extract,luminance,ratio,grade,name,percent,css,prompt,parse};
     return;
   }
+  // Other pages can compare two hex colours without touching the photo workspace.
+  globalThis.PaletteMath=Object.freeze({ratio,grade,name});
+  if(typeof document==='undefined'||!document.getElementById('stripes'))return;
   const el=id=>document.getElementById(id);
   let archive, timer, serial=0, url=null;
   const preview=el('preview'), canvas=el('canvas');

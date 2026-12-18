@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent、Skill 和工具 · 澄见手记</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="../create/atelier.css">
+<script defer src="./catalog.js"></script><script defer src="./core.js"></script><script defer src="./guide.js"></script></head>
+<body><header><a href="../index.html" class="logo"><img src="../mark.svg" alt="" width="32" height="32">澄见</a><nav><a href="../tools.html">工具箱</a><a href="./index.html">试用助手 ↗</a></nav></header>
+<main><section><div class="num">动手读代码　/　01</div>
+<h1>谁决定做什么，谁真正动手<span>？</span></h1>
+<p>先想一个很具体的任务。你要给一段旁白配字幕。假如模型说“我给你做好了”，你怎么知道字幕真的能用？看最后一行的结束时间，应该等于最后一个镜头结束的时间。这个检查可以交给程序做。</p>
+<div class="games"><a href="#skill"><small>SKILL · 操作说明</small><h3>规定怎样做</h3><p>有旁白就直接拆镜，缺文字先追问。字幕必须依据镜头时长生成。这里写的是经验与约束。</p></a><a href="#tool"><small>TOOL · 可调用的函数</small><h3>真的算一遍</h3><p>接收镜头列表，按顺序累加时长，输出能下载的 SRT 字幕。相同数据可以重复计算。</p></a></div>
+<p><b>Agent 是负责决策和执行的程序。</b>它读目标，挑选合适的 Skill，检查输入，运行工具，读返回值，再决定继续、重试还是请你补充信息。模型可以参与选择。工具权限、输入校验和退出条件由代码控制。</p>
+<p>你只想把已知镜头转成字幕时，可以直接调一个工具。如果你说“先帮我挑拍摄时间，再配一版分镜和字幕”，程序就要处理工具之间的数据依赖，还要决定是否应该联网。</p>
+</section>
+<section id="skill"><div class="num">02　/　做一次小实验</div><h2>改一句话，观察工具怎样变化</h2>
+<label for="lesson">选择任务　</label><select id="lesson"><option value="0">只有旁白，想要分镜</option><option value="1">同一段旁白，想要字幕</option><option value="2">没有旁白，想要字幕</option><option value="3">按天气安排拍摄和字幕</option><option value="4">摘录原文，再做字幕</option><option value="5">要求助手替我批准工单</option></select>
+<p class="hint" id="question"></p><h3>实际计划</h3><p class="prompt" id="demo" aria-live="polite"></p>
+<p>这里直接运行助手里的 <code>plan()</code>，没有调用模型，也不会联网或写入存档。选第二项再选第三项。目标没变，素材缺了，助手就会停下来。选第五项看两个技能怎样配合。</p>
+<details><summary>打开当前技能的说明与工具清单</summary><p class="prompt" id="rule"></p></details>
+<p>网站里每份技能都有一个目录，例如 <code>skills/shoot-plan/SKILL.md</code>。开头的名称和描述用来发现技能，正文教它怎么做。构建脚本会把它们编译成网页可读的目录。这里使用了自己的简化格式，读入一份网上的 Skill 前需要先审查、改写和注册。</p>
+</section>
+<section id="tool"><div class="num">03　/　从输入到结果</div><h2>一行字幕是怎么来的</h2>
+<p>打开<a href="./index.html">澄见助手</a>，保留“拍摄与字幕”示例。点“生成计划”，再连点三次“只走一步”。观察每步新增的结果。</p>
+<ol>
+<li><code>forecast_window</code> 选时段。默认是厦门合成天气。允许联网时仅向 Open-Meteo 发送预设地点与天气参数。拿不到真实数据就停下。</li>
+<li><code>make_story</code> 取上一项的日期和时段，生成镜头列表。这里可以下载分镜工程，再去<a href="../studio/index.html">镜序</a>读档看看。</li>
+<li><code>make_srt</code> 根据镜头列表生成字幕。若前两镜是 2.4 秒和 3.1 秒，第二段应从 00:00:02,400 开始，在 00:00:05,500 结束。自己算一次，再看下载文件。</li>
+</ol>
+<p>再试一次，勾选“演示首次调用超时”。第一次工具并未真正执行，程序会标记失败，下游也不会生成。重试完成第一步后点“存档”，刷新再“读档”，点“继续执行”。存档保留任务和已完成的结果。联网勾选不会恢复。</p>
+</section>
+<section><div class="num">04　/　模型和程序的分工</div><h2>本地千问、MCP 和规则各做了什么</h2>
+<p>在个人电脑的 Linux 版里，千问从候选列表选择编号。两个工具都能先执行时，它还能选择下一步。比如同时查诉件量与指引时，两个工具互不依赖。如果字幕必须等分镜准备好，代码会先排除字幕工具。网页静态版使用规则，适合直接观察数据怎样流动。</p>
+<p>MCP 是把工具能力提供给调用方的一种协议。在本机“查诉件”任务中，助手通过受限接口调用已有的 MCP 统计和知识库检索服务。浏览器里直接算颜色或排字幕，调用的就是 JavaScript 函数。两种接法都能给助手当工具。</p>
+<p>先执行“查诉件”。核对江湾街道 7 天施工噪声投诉为 28 件，上期为 11 件，相差 17 件。再检查引用是否为 noise-route。这里用虚构样本，只有受理员范围的只读指引。实际创建核查单仍需进入研判台，由人确认。</p>
+</section>
+<section><div class="num">05　/　理解评测</div><h2>两组数字，回答两个问题</h2>
+<p>在固定的 24 条中文开发样例里，第一版规则准确处理了 21 条。“几点出去拍照”和“分类路由的评测结果”没有识别出来，还有一次把读取私人笔记的请求当成了缺素材。修复后同一组 24 条通过。这里检查的是计划、依赖、追问和拒绝。</p>
+<p>从中另外挑出 13 条只需要一项技能的可执行问题，让本机千问单独选择技能。一次实测选对 12 条。它把“想练练判断摘要是否有原文依据，考考我”选成了写作核对。程序发现“考考我”属于明确的练习要求，最终执行了出题规则。你可以用同一句话再试一次，在执行记录里对比模型建议和实际选择。</p>
+<p class="hint">两个数字的分母、评分方式不同，无法直接比较优劣。开发样例参与过修改。想看新问题的效果，先独立写十条没见过的请求，写下期望，再运行。模型选对工具也可能传错参数，所以还要打开成品核对。</p>
+<h3>下一次自己改代码</h3>
+<p>从技能目录里选一份，找到同名的工具。试着把镜头的默认画幅换成竖屏，运行原有测试，再下载分镜工程验证比例。随后读<a href="https://agentskills.io/specification" rel="noreferrer">格式规范</a>和<a href="https://github.com/langchain-ai/deepagents" rel="noreferrer">Deep Agents 项目</a>，看看它们如何让说明与代码各自独立。</p>
+<p><a href="./index.html">回到澄见助手 ↗</a>　<a href="../create/index.html">换个题目学做图片、视频和游戏 ↗</a></p>
+</section></main></body></html>

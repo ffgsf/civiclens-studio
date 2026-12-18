@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 import analytics
+import desk_api
 import deepseek_agent
 import kb
 import workflow as flow
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 Role = Literal["operator","supervisor"]
 app = FastAPI(title="澄见 CivicLens", docs_url=None, redoc_url=None)
+app.include_router(desk_api.router)
 app.mount("/ui",StaticFiles(directory=WEB),name="ui")
 logger = logging.getLogger("civic")
 

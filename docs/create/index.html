@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯塔邮差 · 创作工坊</title><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../journal.css"><link rel="stylesheet" href="./atelier.css">
+<script defer src="./brief.js"></script><script defer src="./atelier.js"></script></head>
+<body><header><a class="logo" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">澄见</a>
+<nav><a href="../agent/index.html">助手</a><a href="../tools.html">工具箱</a><a href="../play/index.html">玩游戏</a></nav></header>
+<main><div class="title"><div><div class="label"><span></span> 创作工坊　/　第一课</div><h1>灯塔邮差<span>。</span></h1></div>
+<p>一条小船，一封信。<br>把同一个点子画出来、拍成短片，再做成游戏。</p></div>
+<div class="canvas"><img width="1672" height="941" src="./harbor.png" alt="橙色落日下，装着两封信的黄船穿过碧蓝海浪，驶向右侧红顶白灯塔。"></div>
+<div class="caption"><span>图 01　·　内置图像生成工具绘制</span><a href="./harbor.png" download="灯塔邮差.png">下载原图 ↘</a></div>
+<nav class="chapters" aria-label="章节"><a href="#image">01　写画面</a><a href="#film">02　看短片</a><a href="#make">03　试着改</a><a href="#play">04　玩游戏</a></nav>
+<section id="image"><div class="num">01　/　插画</div><h2>先把小船放对位置</h2>
+<p>试着只说“小船和灯塔”。模型可能把它们画在同一处。如果把船放在左下角，把灯塔放到右侧，视线就有了出发点和目的地。最后再加一句“船尾留下弯曲的白色泡沫”，一张静止的画也能暗示方向。</p>
+<p>打开支持生成图片的对话，选择创建图片，粘贴下面的原始提示词。生成完先遮住文字，只看画面，检查三处细节。</p>
+<ul><li>黄船是否朝灯塔行驶，前方有没有留出水面？</li><li>两封信能否看清？这里它们在船头，下一次可单独要求移到船舱里。</li><li>海面和天色都很暗时，橙色的船、太阳和灯光是否依然容易辨认？</li></ul>
+<details><summary>本次实际使用的完整生图提示词</summary><p class="prompt" id="original"></p><button data-copy="original">复制原提示词</button></details>
+<p class="hint">练一次局部修改。把原图附给可以编辑图片的模型，要求“保持灯塔、远山、海鸥和画风，只把黄船改成薄荷绿色”。两版并排缩到手机大小，比较哪一版更容易找到船。</p></section>
+<section id="film"><div class="num">02　/　动画</div><h2>十二秒里，只讲一次投递</h2>
+<p>这是用代码逐帧绘制的独立动画。它和上方插画共享故事设定，造型与构图各有不同。播放时听听信件到达时的声音。</p>
+<video controls playsinline preload="metadata" src="./film/movie.mp4" aria-label="灯塔邮差原创动画，配合成音乐，无对白"></video>
+<div class="caption"><span>12 秒　·　1280 × 720　·　24 帧 / 秒</span><a href="./film/movie.mp4" download="灯塔邮差.mp4">下载 MP4 ↘</a></div>
+<div class="shots"><button data-time="0">00 秒　看远景</button><button data-time="4">04 秒　跟船走</button><button data-time="8">08 秒　看投递</button><button data-time="10.6">10.6 秒　灯光</button></div>
+<p>每秒 24 帧，12 秒共 288 帧。每一帧都按当前时间重画波浪、船和信封。船的高度跟着所处的浪面变化，信封沿弧线飞行。改变时间参数就能控制节奏。声音也由程序合成。<a href="./film/render.py" download>下载绘制脚本</a> · <a href="./film/README.md">查看本机复现方法</a></p>
+<h3>如果想用视频模型做一版</h3>
+<p>先确认使用的工具支持视频、可选时长和计费。把插画作为首帧参考，先做 4 秒的小样，只让船和波浪动。检查船有没有变形、灯塔位置有没有跳。再分段尝试后两个镜头，保留相同角色描述，用上一段末帧帮助衔接。需要字幕时用<a href="../studio/index.html">镜序</a>单独排时间码。</p>
+<p class="hint">下方只生成提示词，不会上传图片或请求视频服务。先试固定机位，确定动作自然以后再改运镜。</p></section>
+<section id="make"><div class="num">03　/　练习</div><h2>换一个变量，看哪里变了</h2>
+<label for="subject">你要讲什么？</label><textarea rows="3" id="subject" maxlength="240"></textarea>
+<div class="fields"><label>画幅<select id="aspect"><option value="16:9">横屏 16:9</option><option value="9:16">竖屏 9:16</option><option value="1:1">方形 1:1</option></select></label>
+<label>镜头<select id="move"><option>固定机位</option><option>缓慢推进</option><option>低机位平行跟拍</option></select></label>
+<label>画风<select id="style"><option>手工丝网印刷、层叠剪纸</option><option>透明水彩、纸张留白</option><option>黏土微缩、柔和侧光</option></select></label></div>
+<h3>插画提示词</h3><p class="prompt" id="still"></p><button data-copy="still">复制插画提示词</button>
+<h3>视频提示词</h3><p class="prompt" id="motion"></p><button data-copy="motion">复制视频提示词</button>
+<p role="status" id="msg"></p><p>刚才使用的是本地函数 <code>brief()</code>。换成一句自然语言试试。打开<a href="../agent/index.html">澄见助手</a>，选“图像与视频”，输入“给灯塔邮差写竖屏插画和视频提示词，镜头缓慢推进”。看助手如何选技能并复用这里的函数。</p></section>
+<section id="play"><div class="num">04　/　互动</div><h2>让看故事的人也能改变故事</h2>
+<div class="games"><a href="../play/index.html"><small>反应 · 60 秒</small><h3>灯塔邮差 ↗</h3><p>用左右键接信和避礁。观察船和信处在同一航道的那一刻，想想程序怎样判断碰撞。</p></a>
+<a href="../signal/index.html"><small>记忆 · 12 轮</small><h3>灯塔信号 ↗</h3><p>复现一串灯光。每过一轮，留意新序列和上一轮有什么关系。</p></a></div>
+<p>想拆开看看？读<a href="../play/README.md">邮船的游戏循环</a>和<a href="../signal/README.md">记忆游戏的状态切换</a>。尝试只改变一个参数，例如移动速度或提示间隔，再说说游戏变难在哪里。</p></section>
+</main><footer><a href="../index.html">← 回到首页</a><a href="../agent/guide.html">下一课 · 助手如何选择工具 →</a></footer></body></html>
