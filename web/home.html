@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>澄见 · 个人小站</title><meta name="description" content="一些关于城市、画面和写程序的小实验。"><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./journal.css"></head>
+<title>澄见 · 个人小站</title><meta name="description" content="一些关于城市、画面和写程序的小实验。"><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./journal.css"><style>
+#directory{margin-bottom:44px}
+.shelf{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid #dde2d8;padding:8px 0;line-height:2.6;font-size:15px}
+.shelf strong{color:#146b5b;min-width:5em}
+.shelf a:hover{text-decoration:underline;text-underline-offset:5px}
+[hidden]{display:none!important}
+@media(max-width:690px){.shelf strong{width:100%}}
+#query{min-width:0;flex:1;border:1px solid #91aea3;border-radius:8px;padding:10px 14px;font:inherit;background:#fffefb}
+#directory button{font:inherit;font-size:14px;border:none;border-radius:8px;background:#165e50;color:white;padding:7px 12px;cursor:pointer}
+#hint{margin:8px 0}
+</style></head>
 <body>
 <header><a class="logo" href="./index.html"><img src="./mark.svg" alt="" width="32" height="32">澄见</a>
 <nav><a aria-current="page" href="./index.html">首页</a><a href="./notes.html">手记</a><a href="./works.html">作品</a><a href="./tools.html">工具箱</a></nav></header>
@@ -8,10 +18,54 @@
 <section class="hello">
 <div><p class="label"><span></span> 最近在学 · AI 应用开发</p>
 <h1>你好，欢迎来坐坐<span>。</span></h1>
-<p class="intro">我在这里记下学编程的过程。最近给宠物店做了个收银台，也在港口试着用一根摇摆的绳子，把货箱送上船。</p>
+<p class="intro">我在这里记下学编程的过程。画了一座灯塔，又把它做成小游戏。想试试自己的点子？从下面挑一件小事开始吧。</p>
 <a class="read" href="./agent/index.html">试试澄见助手 <b>↗</b></a>　 <a class="read" href="./play/index.html">玩一局灯塔邮差</a></div>
 <figure><a href="./create/index.html" title="打开创作工坊"><img src="./create/harbor.png" width="1672" height="941" alt="黄船载着两封信驶向暮色中的灯塔"></a><figcaption>灯塔邮差　·　<a href="./create/index.html#film">看 12 秒动画 ↗</a>　<a href="./create/index.html">学做这幅画 ↗</a></figcaption></figure>
 </section>
+<section id="directory">
+<h2>今天想做点什么？</h2>
+<div id="recent" class="shelf" hidden><strong>最近打开</strong><button id="forget">清除最近记录</button></div>
+<div id="finder" hidden>
+<div style="display:flex;gap:12px;margin-top:14px">
+<input id="query" type="search" aria-label="按名称或用途查找" placeholder="试试「给旁白配字幕」" autocomplete="off" spellcheck="false">
+<button id="resetList">显示全部</button></div>
+<p class="label" role="status" id="hint"></p>
+</div>
+<div class="shelf"><strong>常用工具</strong>
+<a href="./agent/index.html" data-tags="任务步骤技能Agent">澄见助手</a>
+<a href="./studio/index.html" data-tags="视频分镜旁白字幕剪辑SRT时间轴">镜序</a>
+<a href="./palette/index.html" data-tags="文字配色图片取色对比度色卡">拾色</a>
+<a href="./pocket/index.html" data-tags="笔记便签记录想法草稿">灵感簿</a>
+<a href="./outside/index.html" data-tags="天气预报行程拍摄日落">出门手帐</a>
+<a href="./write/index.html" data-tags="AI改写摘要提示词比较">写作台</a>
+<a href="./tools.html" data-tags="全部工具">工具箱</a>
+</div>
+<div class="shelf"><strong>边做边学</strong>
+<a href="./drill/index.html" data-tags="证据练习核对事实">回答找错</a>
+<a href="./agent/guide.html" data-tags="技能调用流程">助手教程</a>
+<a href="./create/index.html" data-tags="插画短片动画视频制作">创作工坊</a>
+<a href="./lab/index.html" data-tags="路灯遥测报警阈值">夜巡</a>
+<a href="./civic.html" data-tags="诉件工单分析">城市研判</a>
+<a href="./bench.html" data-tags="模型分类评测">实验记录</a>
+<a href="./notes.html" data-tags="文章日记">手记</a>
+<a href="./works.html" data-tags="目录项目">作品</a>
+</div>
+<div class="shelf"><strong>玩一会儿</strong>
+<a href="./crane/index.html" data-tags="起重机装船货箱游戏">码头吊车</a>
+<a href="./play/index.html" data-tags="开船接信游戏">灯塔邮差</a>
+<a href="./signal/index.html" data-tags="灯光记忆游戏">灯塔信号</a>
+</div>
+<div class="shelf"><strong>小店示例</strong>
+<a href="./shop/index.html" data-tags="宠物用品洗护选购">爪印小店</a>
+<a href="./shop/guide.html" data-tags="微信小程序收银">小店教程</a>
+</div>
+</section>
+<details style="margin:-20px 0 36px;color:#32594e">
+<summary style="cursor:pointer">两分钟实验 · 为什么搜「起重机」也能找到吊车？</summary>
+<p>先搜「起重机」，看看是不是只剩「码头吊车」。再加上空格和「字幕」，这次应该没有结果。把「字幕」换成「装船」，吊车就回来了。</p>
+<p>每个入口都有一串提示词。起重机是别名，装船是用途。空格隔开的词要在同一个入口里都能找到。没写进提示词的说法可能搜不到，试试更短的词。</p>
+<p>按 ↓ 再按回车，返回首页看看「最近打开」。点「清除最近记录」只会清掉这份列表。浏览器禁止保存时，仍能查找和打开页面。</p>
+</details>
 <div class="split">
 <section><div class="heading"><h2>最近写下的</h2><a href="./notes.html">全部手记 →</a></div>
 <a class="row" href="./shop/guide.html"><time datetime="2026-12-19">12 / 19</time><span>宠物店小程序，从电脑试用到微信上线</span></a>
@@ -30,4 +84,80 @@
 </section></div>
 </main>
 <footer><span>澄见　/　2026</span><a href="./bench.html">翻看模型实验记录 ↗</a></footer>
-</body></html>
+<script>
+(()=>{
+ const byId=id=>document.getElementById(id)
+ const input=byId('query')
+ const entries=[...document.querySelectorAll('[data-tags]')]
+ const key='civic.home.recent.v1'
+ const recent=byId('recent')
+ const known=new Map(entries.map(a=>[a.getAttribute('href'),a]))
+ let history=[]
+ function read(){
+   try{
+     const saved=JSON.parse(localStorage.getItem(key)||'[]')
+     history=Array.isArray(saved)?[...new Set(saved.filter(path=>known.has(path)))].slice(0,3):[]
+   }catch{history=[]}
+ }
+ function render(){
+   recent.querySelectorAll('a').forEach(a=>a.remove())
+   for(const path of history){
+     const a=known.get(path).cloneNode(true)
+     a.hidden=false
+     a.removeAttribute('data-tags')
+     recent.insertBefore(a,byId('forget'))
+   }
+   recent.hidden=!history.length
+ }
+ function remember(e){
+   if(e.defaultPrevented||e.button>1)return
+   const a=e.target.closest('a')
+   if(!a)return
+   const path=a.getAttribute('href').split('#')[0]
+   if(!known.has(path))return
+   read()
+   history=[path,...history.filter(x=>x!==path)].slice(0,3)
+   try{localStorage.setItem(key,JSON.stringify(history))}catch{}
+ }
+ document.addEventListener('click',remember)
+ document.addEventListener('auxclick',remember)
+ byId('forget').onclick=()=>{
+   try{localStorage.removeItem(key)}catch{}
+   history=[]
+   render()
+   input.focus()
+ }
+ window.addEventListener('pageshow',()=>{read();render()})
+ byId('finder').hidden=false
+ function filter(){
+   const words=input.value.toLowerCase().replace(/我想|帮我|给|做个|一下|的|配(?=字幕)|[，。？！]/g,' ').trim().split(/\s+/)
+   for(const a of entries){
+     const text=(a.textContent+a.dataset.tags).toLowerCase()
+     a.hidden=!words.every(w=>text.includes(w))
+   }
+   for(const group of document.querySelectorAll('#directory > .shelf:not(#recent)')){
+     group.hidden=!group.querySelector('a:not([hidden])')
+   }
+   const count=entries.filter(a=>!a.hidden).length
+   byId('hint').textContent=!input.value?'只在本页查找，不保存搜索词。':count?
+     '找到 '+count+' 个入口。按 ↓ 选择，回车打开。':'没找到。换个短词试试，或点「显示全部」。'
+ }
+ function reset(){input.value='';filter();input.focus()}
+ byId('resetList').onclick=reset
+ input.oninput=filter
+ byId('directory').addEventListener('keydown',e=>{
+   if(e.isComposing)return
+   if(e.key==='Escape')return reset()
+   const list=entries.filter(a=>!a.hidden)
+   if(!list.length || (e.target!==input&&!list.includes(e.target)))return
+   if(e.key==='Enter'&&e.target===input){e.preventDefault();list[0].click()}
+   if(['ArrowDown','ArrowUp'].includes(e.key)){
+     e.preventDefault()
+     const i=list.indexOf(e.target)
+     list[e.key==='ArrowDown'?(i+1)%list.length:i<=0?list.length-1:i-1].focus()
+   }
+ })
+ window.addEventListener('pageshow',()=>{input.value='';filter()})
+ filter()
+})()
+</script></body></html>
