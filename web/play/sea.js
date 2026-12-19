@@ -1,5 +1,5 @@
 'use strict';
-function Harbor(canvas){
+function Harbor(canvas, photo=false){
   const c=canvas.getContext('2d');
   const tau=2*Math.PI,{sin,cos}=Math;
   let W,H,horizon,mobile;
@@ -8,9 +8,9 @@ function Harbor(canvas){
   const yAt=z=>horizon+12+(H*.84-horizon-12)*z;
   const laneAt=px=>(px/canvas.clientWidth-.5)/.191+2;
   function size(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const w=photo?canvas.width:canvas.clientWidth,h=photo?canvas.height:canvas.clientHeight;
     mobile=w/h<1.38;H=mobile?650:550;W=H*w/h;horizon=mobile?274:205;
-    const scale=Math.min(2,window.devicePixelRatio||1);
+    const scale=photo?1:Math.min(2,window.devicePixelRatio||1);
     canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
     c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
     c.lineCap='round';c.lineJoin='round';
@@ -98,6 +98,7 @@ function Harbor(canvas){
       const len=(3+(i*7)%23)*(.5+z);
       path(i%3?'#99e5d52e':'#092c4657',[x,y,x+len*.4,y-sin(i+t)*z*2,x+len,y],.7+z*1.1);
     }
+    if(photo)return;
     if(sailing){
       c.setLineDash([2,13]);
       for(let i=.5;i<4;i++)path('#c6f8e72e',[xAt(i,0),yAt(0),xAt(i,1.5),yAt(1.5)],1.7);
@@ -166,5 +167,5 @@ function Harbor(canvas){
       c.restore();
     }
   }
-  size();return {draw,laneAt,size};
+  size();return {draw,laneAt,size,world};
 }

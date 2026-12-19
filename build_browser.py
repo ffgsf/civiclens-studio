@@ -41,14 +41,14 @@ for name,content in assets.items():
     (out/name).write_text(content,encoding='utf8')
 (out/'civic.html').write_text(html,encoding='utf8')
 shutil.copyfile(WEB/'home.html',out/'index.html')
-for name in ('site.css','bench.html','bench.js','bench-data.js','works.html','notes.html','journal.css','tools.html','tools.css'):
+for name in ('home.js','site.css','bench.html','bench.js','bench-data.js','works.html','notes.html','journal.css','tools.html','tools.css'):
     shutil.copyfile(WEB/name, out/name)
-for folder in ('studio','lab','write','pocket','outside','palette','drill','agent','create','play','signal','crane','shop'):
+for folder in ('studio','lab','write','pocket','outside','palette','drill','agent','create','play','signal','crane','shop','light'):
     for f in (WEB/folder).iterdir():
         if f.suffix in ('.html','.css','.js','.svg'):
             (out/folder).mkdir(exist_ok=True)
             shutil.copyfile(f,out/folder/f.name)
-for name in ('create/harbor.png','create/film/movie.mp4','create/film/README.md','create/film/render.py',
+for name in ('light/lucide-license.txt','light/photivra.txt','light/stackblur-license.txt','light/convnet-license.txt','create/harbor.png','create/film/movie.mp4','create/film/README.md','create/film/render.py',
              'play/README.md','signal/README.md','crane/README.md'):
     (out/name).parent.mkdir(exist_ok=True,parents=True)
     shutil.copyfile(WEB/name,out/name)

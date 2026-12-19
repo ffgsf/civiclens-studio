@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>涂鸦小教室 · 光影实验室</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="ai.css">
+<script src="convnet.js" defer></script>
+<script src="ai.js" defer></script>
+</head>
+<body>
+<header class="wrap" id="mast"><a class="logo" href="../index.html"><img src="../mark.svg" width="31" height="31" alt="">澄见</a><nav aria-label="实验室"><a href="index.html">光影实验室</a><a href="ai.html" aria-current="page">涂鸦 AI</a><a href="explore.html">网上游乐场</a><a href="guide.html">玩法手册</a></nav></header>
+<main class="wrap doodle">
+  <div class="doodle-intro">
+    <div><h1>涂鸦小教室</h1><p>画一笔，让电脑猜。它猜错时，你来当老师。</p></div>
+    <a href="guide.html#ai">查看玩法 ↗</a>
+  </div>
+  <div class="worktable">
+    <section class="sketch">
+      <div class="bar">
+        <h2>随手画</h2>
+        <div><button type="button" id="undo" disabled>撤一笔</button> <button type="button" id="clear" disabled>清空画板</button></div>
+      </div>
+      <div class="paper">
+        <canvas id="pad" width="900" height="650" aria-label="涂鸦画板，可用下方的示例按钮代替手绘"></canvas>
+        <div id="blank">在这里画个圆圈<br><small>手指、鼠标或触控笔都可以</small></div>
+      </div>
+      <div class="samples" aria-label="载入一张示例，替换当前图画">
+        <span>换张示例</span>
+        <button data-shape="0"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/></svg>圆圈</button>
+        <button data-shape="1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23 14 5 26 23Z"/></svg>山峰</button>
+        <button data-shape="2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M1 14Q7 1 14 14T27 14"/></svg>波浪</button>
+        <button data-shape="3"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20"/></svg>正方形</button>
+      </div>
+    </section>
+    <section class="report">
+      <div class="bar"><h2 id="guess" role="status">等你画好再猜</h2><canvas width="14" height="14" id="eye" aria-label="电脑看到的 14 × 14 像素缩略图"></canvas></div>
+      <div id="scores"></div>
+      <p class="fine">右上角是电脑看到的 14 × 14 格小图。分数只表示它偏向哪个选项，分数高也会猜错。</p>
+      <div class="lesson">
+        <h2>你画的是什么？</h2>
+        <p>点一个类别，把这一张教给它。</p>
+        <div id="labels"></div>
+        <form id="new-label">
+          <input id="name" aria-label="新类别名称，最多六个字" maxlength="6" placeholder="新类别，如方块" autocomplete="off" required>
+          <button class="primary" type="submit" id="add" disabled>新建并教它</button>
+        </form>
+        <p id="notice" role="status">还没画？试试「正方形」，它没学过这个。</p>
+      </div>
+    </section>
+  </div>
+  <div class="notebook">
+    <div><strong id="count">24 张内置样本</strong><p>只在本页学习。图画不上传，刷新后回到初始状态。</p></div>
+    <div><button id="unlearn" disabled>撤回上次教学</button> <button id="reset" disabled>重置学习</button></div>
+  </div>
+  <details>
+    <summary>为什么它从没学过正方形，却敢猜是圆圈？</summary>
+    <p>它只能在现有选项中挑一个。先点「正方形」，记住第一名。输入「方块」，点「新建并教它」。清空画板，再画个有点歪的方块。新类别还能排第一吗？</p>
+    <p>程序把线条居中缩小，把 196 个格子的深浅交给一个线性分类器。每种图案先有 8 张电脑生成的练习图。教学时，新样本会反复练习，让你能看到变化。它只学笔画分布，不懂图案的含义。同一张图分数提高，不能说明它能认出所有方块。</p>
+    <p>最多添加 3 个新类别，教 40 张图。想纠正刚才的标签，点「撤回上次教学」。</p>
+  </details>
+  <div class="doodle-credits">
+    <span>使用 <a href="https://github.com/karpathy/convnetjs/tree/4c3358a315b4d71f31a0d532eb5d1700e9e592ee" target="_blank" rel="noopener noreferrer">Andrej Karpathy 的 ConvNetJS ↗</a> · <a href="convnet-license.txt">MIT 许可</a></span>
+    <a href="explore.html">再去玩别的实验 →</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{--green:#146b5b;--ink:#183d38;--orange:#d96a35;--line:#d8e0d9;--mute:#566d65;--serif:"Source Han Serif SC","Songti SC",SimSun,serif}
+body{margin:0;color:var(--ink);background:#fbfaf6;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{width:min(1140px,92%);margin:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.35}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.02em}
+h2{font-size:24px}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fffefb;border:1px solid #cad6ce;min-height:42px;padding:7px 15px;font-size:15px;border-radius:9px;font-weight:550}
+button:hover:not(:disabled){background:#eff5ee;border-color:#75a395}
+button[aria-pressed=true]{background:#e1eee5;color:#0e5f51;border-color:#72a498}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover:not(:disabled){background:#0c5649}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #cf6529;outline-offset:4px}
+[hidden]{display:none!important}
+#mast,#mast nav,.logo,footer,.between,.group{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#mast,.between,footer{justify-content:space-between}
+#mast{padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:750;gap:9px;color:var(--ink)}
+#mast nav{gap:clamp(18px,3vw,38px)}
+#mast nav a{font-size:15px;color:var(--mute);padding-block:5px}
+#mast nav [aria-current]{color:var(--green);font-weight:700;box-shadow:0 2px var(--green)}
+footer.wrap{margin-top:42px;padding:23px 0 34px;border-top:1px solid var(--line);font-size:14px}
+.lead{padding:26px 0 22px;align-items:flex-end}
+.lead p,.muted{color:var(--mute)}
+.lead p{margin-top:5px}
+.eyebrow{font-size:13px;color:var(--green);letter-spacing:.09em;font-weight:bold}
+.paper{background:white;border:1px solid var(--line);border-radius:16px}
+@media(max-width:630px){
+  #mast{padding:13px 0 10px;gap:7px}#mast nav{width:100%;justify-content:space-between;gap:5px}#mast nav a{font-size:14px}
+  .logo{font-size:18px}.logo img{width:26px;height:26px}
+  .lead{padding:18px 0 16px}.lead p{font-size:14px}
+}
+@media(max-width:350px){#mast nav a{font-size:13px}}

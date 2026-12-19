@@ -20,7 +20,7 @@ jobs:
       - run: python build_skills.py --check
       - run: node --test web/agent/core.test.cjs web/agent/tools.test.cjs web/play/test.cjs web/signal/test.cjs
       - run: node web/agent/eval.cjs --strict
-      - run: node --test web/crane/test.cjs web/agent/closing.test.cjs petshop/miniprogram/test.cjs
+      - run: node --test web/light/test.cjs web/crane/test.cjs web/agent/closing.test.cjs petshop/miniprogram/test.cjs
       - run: python -m pip install -r petshop/requirements.txt
       - run: python petshop/check_store.py
       - run: python -m pytest -q

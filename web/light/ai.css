@@ -1,0 +1,52 @@
+.doodle {padding-block:32px 60px}
+.doodle h1, .doodle h2, .doodle p {margin:0}
+.doodle h1 {font-size:clamp(32px,4vw,48px);line-height:1.4}
+.doodle h2 {font-size:21px;line-height:1.45}
+.doodle p {line-height:1.7;color:#51665f}
+.doodle .bar,.doodle-intro,.doodle-credits,.notebook,.doodle .samples,.doodle #labels,.doodle form {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.doodle .bar,.doodle-intro,.notebook,.doodle-credits {justify-content:space-between}
+.doodle .worktable {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin:24px 0 16px}
+.doodle .sketch,.doodle .report {padding:22px;background:white;border:1px solid var(--line);border-radius:18px}
+.doodle button {padding:7px 13px;font-size:14px}
+.doodle button:disabled {opacity:.55;cursor:default}
+.doodle .paper {position:relative;margin:16px 0;background:radial-gradient(#c9dbd6 1px,transparent 1px) center/19px 19px,#f7faf7;border:1px solid var(--line);border-radius:12px}
+#pad {display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none}
+#blank {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;pointer-events:none;font-size:21px;color:#54766b}
+#blank small {font-size:14px}
+.doodle .samples {font-size:14px;color:#566960}
+.doodle .samples button {display:flex;align-items:center;gap:5px}
+.doodle .samples svg {width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:2.6;stroke-linejoin:round}
+#eye {height:56px;width:56px;background:#eaf1eb;image-rendering:pixelated;border-radius:5px}
+#guess {overflow-wrap:anywhere}
+#scores {margin:10px 0 12px}
+#scores>div {display:grid;grid-template-columns:6.1em minmax(20px,1fr) 3em;gap:8px;align-items:center;font-size:15px;margin:9px 0}
+#scores .meter {height:10px;background:#e4ede8;border-radius:10px;overflow:hidden}
+#scores .meter i {display:block;height:100%;background:#7bb5a5;border-radius:10px;transition:width .15s}
+#scores .top .meter i {background:var(--orange)}
+#scores .top {font-weight:700}
+#scores span:last-child {text-align:right;font-variant-numeric:tabular-nums}
+.doodle .fine,.lesson p,.notebook p,.doodle-credits {font-size:14px}
+.doodle .lesson {border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+.doodle #labels,.doodle form {margin:10px 0;gap:7px}
+.doodle #name {font:inherit;min-width:0;flex:1;width:100px;border:1px solid #a0b4ac;color:var(--ink);background:#fff;border-radius:9px;padding:9px}
+.doodle #notice {color:var(--green);overflow-wrap:anywhere}
+.doodle .notebook {background:#e9f2ec;border-radius:14px;padding:16px 22px}
+.doodle details {margin:22px 0 26px;padding:0;border:0;background:none}
+.doodle summary {font-weight:650;cursor:pointer}
+.doodle details p {margin-top:10px;max-width:740px}
+.doodle [hidden]{display:none!important}
+@media (max-width:850px){
+  .doodle .worktable {grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+  .doodle .sketch,.doodle .report,.doodle .notebook {padding:14px}
+  .doodle .paper {margin:10px 0}
+  .doodle .samples {gap:6px}
+  .doodle .samples span {display:none}
+  .doodle .samples button {flex:auto;justify-content:center;padding:6px}
+  .doodle .samples svg {width:18px;height:18px}
+  .doodle h2 {font-size:18px}
+  .doodle {padding-top:20px}
+}
+@media (max-width:420px){
+  .doodle .samples svg {display:none}
+  .doodle button {padding:6px 8px}
+}

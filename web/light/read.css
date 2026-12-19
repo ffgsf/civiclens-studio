@@ -1,0 +1,39 @@
+.collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.collection article{display:flex;flex-direction:column;gap:13px;padding:23px 23px 14px;--tint:#e4efea;--shade:#155f53}
+.collection [data-kind="AI"]{--tint:#e6edf7;--shade:#345780}
+.collection [data-kind="随手玩"]{--tint:#f9ecda;--shade:#914b24}
+.stamp,.filter,.collection .between{font-size:14px;color:var(--mute)}
+.stamp{display:flex;align-items:center;gap:12px}
+.stamp i{background:var(--tint);color:var(--shade);display:grid;place-items:center;border-radius:12px;width:46px;height:46px}
+.collection h2{font-size:22px}
+.collection a{color:var(--ink)}
+.collection b{font:18px system-ui;color:var(--shade)}
+.collection p{color:#425f58;font-size:15px;flex:1}
+.collection .between{border-top:1px solid #e8ece7;color:var(--shade)}
+.collection label{padding-block:11px;cursor:pointer}
+.collection input{vertical-align:-3px;accent-color:var(--green);width:17px;height:17px}
+.filter{margin-bottom:20px;gap:10px}
+.filter .group{gap:7px}
+.filter button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.collection .chosen{outline:3px solid #d27a3c;background:#fffcf0}
+aside{padding:19px 22px;border-radius:10px;margin-top:22px;font-size:15px;background:#edf1e7}
+aside a,.reading a{text-decoration:underline;text-underline-offset:4px}
+.reading{max-width:800px;margin:0 auto;font-size:17px;line-height:1.95}
+.reading .lead{padding-top:40px}
+.reading section{padding:26px 0;border-top:1px solid var(--line)}
+.reading p,.reading li{margin:11px 0}
+.reading ol,.reading ul{padding-left:1.3em}
+.reading h2{font-size:26px;margin-bottom:15px}
+.reading h3{margin-top:20px}
+.reading .group{margin:12px 0 19px;gap:6px 22px;font-size:15px}
+.reading table{width:100%;border-collapse:collapse;font-size:15px}
+.reading th,.reading td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.reading th{background:#e8efe6}
+.reading .muted{font-size:15px}
+@media(max-width:960px){.collection{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .collection{grid-template-columns:1fr;gap:13px}.collection article{padding:18px 18px 8px;gap:10px}
+ .filter button{padding-inline:12px;font-size:14px}
+ .reading{font-size:16px}.reading .lead{padding-top:19px}.reading h2{font-size:22px}.reading .group{gap:8px 15px}
+ .reading th,.reading td{padding-inline:3px;font-size:13px}
+}

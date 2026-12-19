@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光影实验室 · 澄见</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="light.css">
+<script defer src="../play/sea.js"></script>
+<script defer src="train.js"></script>
+<script defer src="optics.js"></script>
+<script defer src="stackblur.js"></script>
+<script defer src="camera.js"></script>
+<script defer src="lab.js"></script><link rel="stylesheet" href="camera.css"></head><body>
+<header class="wrap" id="mast"><a class="logo" href="../index.html"><img src="../mark.svg" width="31" height="31" alt="">澄见</a><nav aria-label="实验室"><a href="index.html" aria-current="page">光影实验室</a><a href="ai.html">涂鸦 AI</a><a href="explore.html">网上游乐场</a><a href="guide.html">玩法手册</a></nav></header>
+<main class="wrap">
+<section class="lead between"><div><h1>光影实验室</h1><p>试着拍清一架小飞机，再看看慢快门留下的拖影。</p></div>
+<div class="tabs" role="group" aria-label="取景地"><button class="scene" aria-pressed="true">落日航班</button><button class="scene" aria-pressed="false">早班列车</button></div></section>
+<div class="camera">
+<section aria-label="模拟取景器" class="view">
+<div id="frame"><canvas width="1200" height="675" id="screen" aria-label="拍摄预览"></canvas>
+<span class="tag" id="tag">M　手动</span>
+<div id="focusBox"></div><div id="thirds" hidden></div>
+<button id="grid" aria-label="三分线" title="三分线" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="21" height="21" rx="2"/><path d="M8 2v20M16 2v20M2 8h20M2 16h20"/></svg></button>
+</div>
+<div class="meter"><b id="level">亮度适中</b><div id="scale" aria-hidden="true"><i id="needle"></i><span>−3</span><span>0</span><span>+3</span></div><output id="ev"></output></div>
+</section>
+<section class="settings paper" aria-label="相机参数">
+<div class="between"><h2>调一调</h2><button id="reset">恢复初始值</button></div>
+<div class="knob"><label for="ap">光圈 <small>背景虚化</small></label><output id="apValue" for="ap"></output>
+<input type="range" id="ap" min="0" max="7" value="4"></div>
+<div class="knob"><label for="sh">快门 <small>运动拖影</small></label><output id="shValue" for="sh"></output>
+<input type="range" id="sh" min="0" max="7" value="4"></div>
+<div class="knob"><label for="iso">ISO <small>增益与颗粒</small></label><output id="isoValue" for="iso"></output>
+<input type="range" id="iso" min="0" max="6" value="2"></div>
+<div class="between focus"><span>对焦</span><div class="tabs"><button id="near" aria-pressed="true">小飞机</button><button id="far" aria-pressed="false">远处灯塔</button></div></div>
+<div class="actions"><button id="balance" title="只调整 ISO，让画面接近参考亮度">帮我调 ISO</button><button class="primary" id="shoot" disabled><i></i>拍一张</button></div>
+</section>
+</div>
+<div class="metrics between"><span id="facts"></span><a id="jump" href="#album" hidden>看底片 ↓</a><a href="guide.html#camera">怎么看这些数字？ ↗</a></div>
+<section class="mission" aria-label="拍摄挑战">
+<div class="between"><h2>三张照片，三个挑战</h2><span id="progress" class="eyebrow">本次完成 0 / 3</span></div>
+<div class="picks"><button data-m="0" aria-pressed="true">01　定格</button><button data-m="1" aria-pressed="false">02　拖影</button><button data-m="2" aria-pressed="false">03　换焦</button></div>
+<p id="brief"></p><p id="feedback" role="status"></p></section>
+<section id="album" hidden><div class="between"><h2>刚拍的两张</h2><button id="clear">清空底片</button></div><p class="muted">新照片排在前面。离开本页前，记得下载想留的明信片。</p><div id="photos"></div></section>
+<div class="after"><a href="ai.html">换个玩法，教 AI 认涂鸦 →</a><a href="explore.html">去网上游乐场 ↗</a></div>
+<noscript>请允许本页运行 JavaScript，才能使用模拟相机。</noscript>
+</main>
+<footer class="wrap"><a href="../index.html">← 回澄见首页</a><a href="guide.html#sources">素材与开源许可 ↗</a></footer></body></html>

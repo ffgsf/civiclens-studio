@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="x-dns-prefetch-control" content="off"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网上游乐场 · 澄见</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="read.css"><script src="explore.js" defer></script></head><body>
+<header class="wrap" id="mast"><a class="logo" href="../index.html"><img src="../mark.svg" width="31" height="31" alt="">澄见</a><nav aria-label="实验室"><a href="index.html">光影实验室</a><a href="ai.html">涂鸦 AI</a><a href="explore.html" aria-current="page">网上游乐场</a><a href="guide.html">玩法手册</a></nav></header>
+<main class="wrap">
+<section class="lead between"><div><h1>网上游乐场</h1><p>从一张照片、一段旋律，玩到神经网络。选一个，去原站试试。</p></div>
+<button id="draw" class="primary" hidden>抽一个没玩过的 ↗</button></section>
+<div class="between filter" hidden><div class="group"><button aria-pressed="true">全部</button><button aria-pressed="false">摄影</button><button aria-pressed="false">AI</button><button aria-pressed="false">随手玩</button></div><span id="counts" role="status"></span></div>
+<div class="collection">
+<article id="river" class="paper" data-kind="摄影">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-aperture"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m14.31 8 5.74 9.94" />
+  <path d="M9.69 8h11.48" />
+  <path d="m7.38 12 5.74-9.94" />
+  <path d="M9.69 16 3.95 6.06" />
+  <path d="M14.31 16H2.83" />
+  <path d="m16.62 12-5.74 9.94" />
+</svg></i><span>RIVER · 中文</span></div>
+<h2><a href="https://riververse.github.io/photography-learning-lab/" target="_blank" rel="noopener noreferrer">两排人都拍清楚 <b>↗</b></a></h2>
+<p>在景深练习里点 f/8。看看站在 3.6 米处的后排，是否刚好进了清晰范围。</p>
+<div class="between"><span>摄影</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="lens" class="paper" data-kind="摄影">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-scan"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+</svg></i><span>CamLab · 中文</span></div>
+<h2><a href="https://camlab.evoa.one/zh-CN/lens/" target="_blank" rel="noopener noreferrer">同一个位置，能拍多宽？ <b>↗</b></a></h2>
+<p>依次点 24 mm 和 85 mm。水平视角会从约 74° 缩到 24°。三维画面加载慢时，先看读数。</p>
+<div class="between"><span>摄影</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="surf" class="paper" data-kind="摄影">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-waves"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+</svg></i><span>Photography Icon · 英文</span></div>
+<h2><a href="https://photographyicon.com/camera-simulator/" target="_blank" rel="noopener noreferrer">追着浪花拍一张 <b>↗</b></a></h2>
+<p>选 Surfer 和 Manual。把 f/10、1/500 秒改成 f/14、1/250 秒。亮度相近，浪花呢？</p>
+<div class="between"><span>摄影</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="filter" class="paper" data-kind="摄影">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-grid-3x3"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M3 15h18" />
+  <path d="M9 3v18" />
+  <path d="M15 3v18" />
+</svg></i><span>Image Kernels · 英文</span></div>
+<h2><a href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener noreferrer">用九个格子改一张脸 <b>↗</b></a></h2>
+<p>用内置人像切换 blur 和 sharpen，移动鼠标观察鼻尖附近的像素。无需打开摄像头。</p>
+<div class="between"><span>摄影</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="tf" class="paper" data-kind="AI">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-network"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" />
+</svg></i><span>TensorFlow Playground · 英文</span></div>
+<h2><a href="https://playground.tensorflow.org/" target="_blank" rel="noopener noreferrer">看神经网络画分界线 <b>↗</b></a></h2>
+<p>按播放键，看橙蓝两色如何分开。把 Noise 调高再练一次，边界还那么清楚吗？</p>
+<div class="between"><span>AI</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="writing" class="paper" data-kind="AI">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-pen-tool"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" />
+  <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" />
+  <path d="m2.3 2.3 7.286 7.286" />
+  <circle cx="11" cy="11" r="2" />
+</svg></i><span>Distill · 英文</span></div>
+<h2><a href="https://distill.pub/2016/handwriting/" target="_blank" rel="noopener noreferrer">半个圈之后画什么？ <b>↗</b></a></h2>
+<p>随手画个弧，调高 Length of prediction，看看续笔有多长。模型加载可能较慢，别写真实签名。</p>
+<div class="between"><span>AI</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="gpt" class="paper" data-kind="AI">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+</svg></i><span>Transformer Explainer · 英文</span></div>
+<h2><a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer">猜下一小段文字 <b>↗</b></a></h2>
+<p>保留示例句，拖动 Temperature。等模型加载后，对比高低温度下候选词的概率。建议用电脑和 Wi-Fi。</p>
+<div class="between"><span>AI</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="spiral" class="paper" data-kind="AI">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-orbit"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="3" />
+  <circle cx="19" cy="5" r="2" />
+  <circle cx="5" cy="19" r="2" />
+  <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" />
+  <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" />
+</svg></i><span>ConvNetJS · 英文</span></div>
+<h2><a href="https://cs.stanford.edu/people/karpathy/convnetjs/demo/classify2d.html" target="_blank" rel="noopener noreferrer">把螺旋分成两半 <b>↗</b></a></h2>
+<p>先点 circle data，等颜色稳定后换 spiral data。看看同一个网络，学哪种形状更费劲。</p>
+<div class="between"><span>AI</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="paint" class="paper" data-kind="随手玩">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></i><span>WebGL Fluid · 英文</span></div>
+<h2><a href="https://paveldogreat.github.io/WebGL-Fluid-Simulation/" target="_blank" rel="noopener noreferrer">搅动一片彩色星云 <b>↗</b></a></h2>
+<p>在深色画布上拖两条相撞的弧线，按 P 暂停。需要支持 WebGL 的浏览器。</p>
+<div class="between"><span>随手玩</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="music" class="paper" data-kind="随手玩">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-music"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" />
+</svg></i><span>Song Maker · 英文</span></div>
+<h2><a href="https://musiclab.chromeexperiments.com/Song-Maker/" target="_blank" rel="noopener noreferrer">给小飞机写一段旋律 <b>↗</b></a></h2>
+<p>点出四级上升的台阶，在下方加两下鼓点，等乐器加载后按播放键。无需点保存。</p>
+<div class="between"><span>随手玩</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="loop" class="paper" data-kind="随手玩">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-repeat"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 2 4 4-4 4" />
+  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+  <path d="m7 22-4-4 4-4" />
+  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+</svg></i><span>LOOPY · 英文</span></div>
+<h2><a href="https://ncase.me/loopy/v1.1/" target="_blank" rel="noopener noreferrer">画一个自己会动的循环 <b>↗</b></a></h2>
+<p>画两个圆，分别叫「练习」和「熟练」。画两条箭头连成环，点 Play，给第一个圆加一点量。</p>
+<div class="between"><span>随手玩</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+<article id="trust" class="paper" data-kind="随手玩">
+<div class="stamp"><i><!-- @license lucide-static v0.468.0 - ISC -->
+<svg aria-hidden="true"
+  class="lucide lucide-handshake"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" />
+</svg></i><span>信任的进化 · 中文</span></div>
+<h2><a href="https://dccxi.com/trust/" target="_blank" rel="noopener noreferrer">要不要再合作一次？ <b>↗</b></a></h2>
+<p>第一回合先合作。换个对手，试着连续做出相同选择，看对方怎样回应。加载较慢，整局约半小时。</p>
+<div class="between"><span>随手玩</span><label hidden><input type="checkbox"> 玩过了</label></div>
+</article>
+</div>
+<aside>点标题会在新标签页打开外站。只用示例练习就好，别填私人资料。若加载慢，可以先玩离线的 <a href="index.html">模拟相机</a> 和 <a href="ai.html">涂鸦 AI</a>。<span id="note"></span></aside></main>
+<footer class="wrap"><a href="../index.html">← 回澄见首页</a><a href="guide.html#sources">素材与开源许可 ↗</a></footer></body></html>
