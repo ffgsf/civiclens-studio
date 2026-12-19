@@ -10,6 +10,7 @@
   const drill = node ? require('../drill/lesson.js') : Drill;
   const palette = node ? require('../palette/palette.js') : root.PaletteMath;
   const lamp = node ? require('../lab/lab.js') : root.LampMath;
+  const closing = node ? require('./closing.js') : root.ShopClose;
   const report = node ? require('../../route_report.json') : root.CIVIC_RUNS?.report;
   const baseline = node ? require('../../route_baseline.json') : root.CIVIC_RUNS?.baseline;
 
@@ -187,6 +188,7 @@
   }
 
   const handlers = {
+    shop_check:closing.verify, shop_report:closing.report,
     forecast_window:forecast, make_story:makeStory, make_srt:makeSrt,
     extract_text:extract, compare_facts:compare, writing_prompt:writingPrompt,
     palette_check:colours, lamp_check:lampCheck, drill_card:card,

@@ -3,6 +3,7 @@
 const DeskCore=(()=>{
  const C=typeof module!=='undefined'?require('./catalog.js'):DeskCatalog;
  const names={
+  shop_check:'校验收银汇总',shop_report:'计算差额与交班事项',
   image_brief:'写插画提示词',video_brief:'设计视频镜头',game_guide:'介绍游戏玩法',
   forecast_window:'挑选拍摄时段',make_story:'编排镜头',make_srt:'生成 SRT 字幕',
   extract_text:'提取原句',compare_facts:'核对数字',writing_prompt:'整理提示词',
@@ -30,7 +31,8 @@ const DeskCore=(()=>{
   const city=has(/投诉|工单|诉件|受理|街道|首次反馈|转给谁|反馈时限|分派|流转|哪个组|归谁管|转哪|派给谁/);
   const journal=has(/周记|周报|灵感|笔记|随记|手记/);
   const study=has(/找错|自测|练习题|出.{0,3}题|评测报告|评测结果|分类路由|分类评测|路由评测|分类实验|考考我|辨错/);
-  const create=has(/生图|插画|图生视频|文生视频|画图|图片生成|视频生成|游戏|灯塔信号|灯塔邮差|视频提示词|图片提示词|图像提示词|绘图/);
+  if(has(/收银|日结|对账|交班|钱箱|备用金|实点|爪印小店|盘点现金|收款|退款|冲销/))return ['shop-close'];
+  const create=has(/生图|插画|图生视频|文生视频|画图|图片生成|视频生成|游戏|灯塔信号|灯塔邮差|吊车|视频提示词|图片提示词|图像提示词|绘图/);
   const shoot=has(/分镜|字幕|旁白|取景|天气|拍摄|拍照|拍一|SRT/i)||(!create&&has(/短片|镜头/));
   const edit=has(/摘录|提取|提炼|摘出|抽取|核对数字|校对|检查数字|整理重点/)||
    (!create&&!journal&&!study&&!shoot&&has(/写作|润色|改写|翻译|提示词|摘要|待办|总结|概括|要点/));
@@ -43,6 +45,16 @@ const DeskCore=(()=>{
   if(study)ids.push('study');
   if(journal)ids.push('journal');
   return ids;
+ }
+ // Never send a shop task or its material for model selection. With one known
+ // skill, the default needs no model. Comparison mode is for explicit tests.
+ function routing(goal,mode='auto'){
+  const ids=infer(goal);
+  if(ids.includes('shop-close'))return 'shop';
+  if(goal.trim().startsWith('/'))return 'pinned';
+  if(mode==='rules')return 'rules';
+  if(ids.length===1&&mode==='auto')return 'direct';
+  return 'model';
  }
  function cityArgs(g){
   const match=Object.keys(topics).filter(k=>topics[k][1].test(g));
@@ -75,8 +87,12 @@ const DeskCore=(()=>{
   for(const id of ids){
    const use=(name,needs)=>add(id,name,needs);
    switch(id){
+    case 'shop-close':
+     ensure(!has(/收款|付款|退款|冲销|退货|打款|结账|改账|改库存|订单明细|扫码|记账|开票|支付/),'助手只核对汇总。请在爪印小店手动操作，不支持收款或修改订单。');
+     ensure(job.material,'请在爪印小店复制日结汇总，粘贴到素材栏。也可以点“收银日结”使用内置样例。');
+     use('shop_check');use('shop_report',['shop_check']);break;
     case 'harbor-create':{
-     const film=has(/视频|短片|运镜/), game=has(/游戏|怎么玩|玩法|挑战|信号/);
+     const film=has(/视频|短片|运镜/), game=has(/游戏|怎么玩|玩法|挑战|信号|吊车/);
      if((!film&&!game)||has(/生图|插画|图片|图像|绘图|画图/))use('image_brief');
      if(film)use('video_brief');
      if(game)use('game_guide');
@@ -136,56 +152,127 @@ const DeskCore=(()=>{
  function ready(job){
   return job.steps.filter(t=>!Object.hasOwn(job.results,t.name)&&t.needs.every(k=>Object.hasOwn(job.results,k)));
  }
+ function checkSave(ok,message){
+  if(!ok)throw Object.assign(Error(message),{code:'desk-save'});
+ }
+ // Check accidental changes. This local checksum is not an authentication mechanism.
+ function checksum(x){
+  const text=JSON.stringify([x.goal,x.material,x.choice,x.rows,x.flow,x.retry]);
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return (hash>>>0).toString(16).padStart(8,'0');
+ }
+ function shape(job){return job.steps.map(t=>[t.skill,t.name,t.needs])}
+ function usable(row){
+  return typeof row?.title==='string'&&row.title.trim()&&row.title.length<=120
+   &&typeof row.text==='string'&&row.text.trim()&&row.text.length<=18000;
+ }
+ function restoreRow(job,row){
+  const task=ready(job).find(t=>t.name===row?.name);
+  checkSave(task&&usable(row),'存档与任务步骤不匹配。');
+  const {name,text,title}=row;
+  let data=row.data;
+  if(name==='make_story'||name==='make_srt'){
+   const story=typeof module!=='undefined'?require('../studio/story.js'):JingXu;
+   if(name==='make_story'){
+    try{data=story.validate(data)}catch{checkSave(false,'分镜数据无效，请重新生成分镜。')}
+   }else{
+    const shots=job.results.make_story.data.shots;
+    checkSave(text===story.srt(shots)&&data?.count===shots.length&&data.seconds===story.times(shots).total/10,
+     '字幕与分镜不一致，请重新生成。');
+   }
+  }else if(name==='forecast_window'){
+   const weather=typeof module!=='undefined'?require('../outside/forecast.js'):Outside;
+   checkSave(['demo','forecast'].includes(data?.source)&&Number.isInteger(data.hour)&&data.hour>=5&&data.hour<=20
+    &&data.period===weather.period(data.hour)&&typeof data.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(data.date)
+    &&text.includes(data.period)&&text.includes(data.date)&&(data.source==='demo')===text.includes('合成天气'),
+    '拍摄时段和来源不一致，请重新选择。');
+  }else if(name==='shop_check'||name==='shop_report'){
+   const closing=typeof module!=='undefined'?require('./closing.js'):ShopClose;
+   const result=name==='shop_check'?closing.verify(job):closing.report(job);
+   checkSave(text===result.text&&title===result.title,'收银汇总已变化，请重新核对。');
+  }else if(name==='extract_text'){
+   const writing=typeof module!=='undefined'?require('../write/logic.js'):Writing;
+   checkSave(text===writing.extract(job.material),'摘录与原文不一致，请重新摘录。');
+  }
+  job.results[name]={text,title,data};
+  job.trace.push({name,detail:'来自本机存档，未重新请求',ms:0,kind:'restore'});
+ }
  function unpack(raw){
-  ensure(typeof raw==='string'&&raw.length<300000,'此存档无法读取。');
+  checkSave(typeof raw==='string'&&raw.length<300000,'此存档无法读取。');
   const x=JSON.parse(raw);
-  ensure(x?.version===1&&Array.isArray(x.rows)&&x.rows.length<=8,'存档格式不受支持。');
+  checkSave(x?.version===1&&Array.isArray(x.rows)&&x.rows.length<=8,'存档格式不受支持。');
+  // The original v1 omitted all three optional fields. Keep those saves readable.
+  const legacy=!['checksum','flow','retry'].some(k=>Object.hasOwn(x,k));
+  if(!legacy)checkSave(x.checksum===checksum(x),'存档校验失败，内容有变化。');
   const job=plan(x.goal,x.material,Object.hasOwn(C,x.choice)?x.choice:'');
-  for(const row of x.rows){
-   const task=ready(job).find(t=>t.name===row?.name);
-   ensure(task&&typeof row.title==='string'&&typeof row.text==='string'&&row.text.length<=18000,'存档与任务步骤不匹配。');
-   job.results[task.name]={text:row.text,title:row.title,data:row.data};
-   job.trace.push({name:task.name,detail:'来自本机存档，未重新请求',ms:0,kind:'restore'});
+  if(!legacy)checkSave(JSON.stringify(x.flow)===JSON.stringify(shape(job)),'工具或依赖已改变，请重新生成计划。');
+  for(const row of x.rows)restoreRow(job,row);
+  if(x.retry){
+   checkSave(ready(job).some(t=>t.name===x.retry),'重试的步骤尚未就绪。');
+   job.retry=x.retry;
   }
   job.status=ready(job).length?'paused':'done';
   job.source='手动读档 · '+job.source;return job;
  }
  function pack(job){
+  checkSave(job.status!=='running','请等当前步骤完成后再存档。');
   const rows=Object.entries(job.results).map(([name,r])=>({name,title:r.title,text:r.text,data:r.data}));
-  const raw=JSON.stringify({version:1,goal:job.goal,material:job.material,choice:job.choice,rows});
-  ensure(raw.length<300000,'任务过大，无法存档。');return raw;
+  const record={version:1,goal:job.goal,material:job.material,choice:job.choice,rows,flow:shape(job),retry:job.retry||null};
+  const raw=JSON.stringify({...record,checksum:checksum(record)});
+  checkSave(raw.length<300000,'任务过大，无法存档。');
+  unpack(raw); // Never replace the previous slot with an unreadable save.
+  return raw;
+ }
+ async function bounded(run,requested,limit,message){
+  const controller=new AbortController();
+  const ms=Number.isInteger(requested)&&requested>0?Math.min(requested,limit):limit;
+  let timer;
+  try{
+   const deadline=new Promise((_,reject)=>{
+    timer=setTimeout(()=>{reject(Error(message));controller.abort()},ms);
+   });
+   return await Promise.race([run(controller.signal),deadline]);
+  }finally{clearTimeout(timer)}
  }
  async function tick(job,io){
   ensure(job.status!=='running','上一步仍在执行。');
   const available=ready(job);
   if(!available.length){job.status='done';return}
+  const retry=available.find(t=>t.name===job.retry);
+  ensure(!job.retry||retry,'重试的步骤尚未就绪。');
   job.status='running';
-  let t=available[0];let detail='按依赖执行';
+  let t=retry||available[0];let detail=retry?'重试上次失败的步骤':'按依赖执行';
   const menu=available.filter(a=>a.skill===t.skill);
-  if(menu.length>1&&io.select){
+  if(!retry&&menu.length>1&&io.select){
    try{
     const done=job.steps.filter(s=>s.skill===t.skill&&Object.hasOwn(job.results,s.name)).map(s=>s.name);
-    const result=await io.select({goal:job.goal,skill:t.skill,ready:menu.map(a=>a.name),done});
+    const input={goal:job.goal,skill:t.skill,ready:menu.map(a=>a.name),done};
+    const result=await bounded(signal=>io.select(input,signal),io.selectTimeoutMs,25000,'模型选路超时');
     const next=menu.find(a=>a.name===result?.choice);
     if(result?.ok&&next){t=next;detail='千问在 '+menu.length+' 项中选择 · '+result.ms+' ms'}
     else detail='模型未能选择，按技能顺序执行';
    }catch{detail='模型不可用，按技能顺序执行'}
   }
-  ensure(Object.hasOwn(C[t.skill].tools,t.name),'当前技能无权调用此工具。');
   const start=performance.now();
   try{
-   io.start?.(t);
-   const result=await io.invoke(t.name,{goal:job.goal,material:job.material,city:job.city,results:job.results});
-   ensure(result&&typeof result.title==='string'&&typeof result.text==='string'&&result.text.trim()&&result.text.length<=18000,'没有得到可用的结果。');
-   job.results[t.name]=result;
+   ensure(Object.hasOwn(C[t.skill].tools,t.name),'当前技能无权调用此工具。');
+   io.start?.(structuredClone(t));
+   // Isolate the attempt. Even a late callback can only change its own copy.
+   const results=Object.fromEntries(t.needs.map(name=>[name,job.results[name]]));
+   const ctx=structuredClone({goal:job.goal,material:job.material,city:t.skill==='city-brief'?job.city:undefined,results});
+   const result=await bounded(signal=>io.invoke(t.name,ctx,signal),io.toolTimeoutMs,17000,'工具超时，已暂停。请重试当前步骤。');
+   ensure(usable(result),'没有得到可用的结果。');
+   job.results[t.name]=structuredClone(result);
+   delete job.retry;
    job.trace.push({name:t.name,kind:'ok',ms:Math.round(performance.now()-start),detail});
    job.status=ready(job).length?'paused':'done';
   }catch(e){
-   job.status='failed';
-   job.trace.push({name:t.name,kind:'fail',ms:Math.round(performance.now()-start),detail:String(e.message||'执行出错').slice(0,240)});
+   job.status='failed';job.retry=t.name;
+   job.trace.push({name:t.name,kind:'fail',ms:Math.round(performance.now()-start),detail:String(e?.message||'执行出错').slice(0,240)});
   }
   if(job.trace.length>32)job.trace.shift();
  }
- return {names,topics,infer,guard,plan,ready,tick,pack,unpack};
+ return {names,topics,infer,routing,guard,plan,ready,tick,pack,unpack};
 })();
 if(typeof module!=='undefined')module.exports=DeskCore;

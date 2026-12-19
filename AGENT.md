@@ -1,5 +1,7 @@
 # 把小站里的功能交给一个助手
 
+当前有 9 项技能与 18 个工具。先看[可靠性练习](web/agent/RELIABILITY.md)，再到[爪印小店](petshop/README.md)试一次日结。默认按需选路。文章下方描述的模型选步骤实验请切到“对比千问建议”。
+
 先看[有交互例子的图文课](web/agent/guide.html)。在 [助手](web/agent/index.html) 里先用默认任务，只走一步，确认拿到了明确的时间。再走一步，查看分镜第一行有没有这个时间。最后一步的 SRT 是否连贯？换一个目标，试着用同一份旁白生成分镜与字幕。这次不需要天气工具。
 
 ## 一次调用经过哪些文件
@@ -22,6 +24,7 @@
 | 技能 | 原子工具 | 试一句 |
 |---|---|---|
 | [拍摄](skills/shoot-plan/SKILL.md) | forecast_window、make_story、make_srt | 给厦门挑一个演示拍摄时段，再生成分镜和字幕 |
+| [日结](skills/shop-close/SKILL.md) | shop_check、shop_report | 选择“收银日结”示例，验证钱箱差额 |
 | [诉件](skills/city-brief/SKILL.md) | query_tickets、search_guides | 江湾街道近7天夜间施工噪声投诉比上期多多少，转给谁 |
 | [写作](skills/text-review/SKILL.md) | extract_text、compare_facts、writing_prompt | 摘录重点，检查数字，再给改写提示词 |
 | [学习](skills/study/SKILL.md) | drill_card、bench_result | 考考我，再看分类评测报告 |

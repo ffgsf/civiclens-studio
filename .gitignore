@@ -9,6 +9,9 @@ runtime/
 *.gguf
 *.onnx
 .env
+project.private.config.json
+*.sqlite3-*
+*.pem
 dist/
 *.zip
 

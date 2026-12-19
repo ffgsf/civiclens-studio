@@ -1,0 +1,13 @@
+{
+  "pages": ["pages/store/index"],
+  "window": {
+    "navigationBarTitleText": "爪印小店",
+    "navigationBarBackgroundColor": "#f7f8f1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f1",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,110 @@
+<template name="stepper">
+  <view class="stepper">
+    <button wx:if="{{item.qty}}" class="step less" bindtap="change" data-id="{{item.id}}" data-delta="-1" disabled="{{busy || !!error}}" aria-label="减少{{item.name}}">−</button>
+    <text wx:if="{{item.qty}}" class="qty">{{item.qty}}</text>
+    <button class="step" bindtap="change" data-id="{{item.id}}" data-delta="1" disabled="{{busy || !!error || item.qty >= item.limit}}" aria-label="增加{{item.name}}">＋</button>
+  </view>
+</template>
+
+<view class="store">
+  <view class="hero">
+    <view class="headline">
+      <view class="eyebrow">{{preview ? '离线样品 · 仅供预览' : '到店选购 · 柜台结账'}}</view>
+      <view class="brand">{{shop}}</view>
+      <view class="tagline">给毛孩子挑点喜欢的。</view>
+    </view>
+    <view class="friends" aria-hidden="true">
+      <view class="star">✦</view><view class="heart">♥</view>
+      <view class="face puppy"><view class="ear left"></view><view class="ear right"></view>
+        <view class="muzzle"></view><view class="eyes"></view><view class="nose"></view>
+      </view>
+      <view class="face kitten"><view class="ear left"></view><view class="ear right"></view>
+        <view class="eyes"></view><view class="nose"></view><view class="moustache"></view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{storageWarning}}" class="message">本机无法保存购物袋，请保持页面打开。</view>
+  <view wx:if="{{hint}}" class="message">{{hint}}</view>
+  <view wx:if="{{error}}" class="message warn">
+    <view>{{error}} {{loaded ? '下方是上次的价格。' : ''}}</view>
+    <button bindtap="refresh" disabled="{{busy}}" class="retry">重新获取</button>
+  </view>
+  <view class="search">
+    <view class="glass"></view>
+    <input type="text" placeholder="搜索用品、洗护或货号" maxlength="40" value="{{query}}" bindinput="search" confirm-type="search"/>
+    <button wx:if="{{query}}" bindtap="resetFilters" class="clear" aria-label="清空搜索">×</button>
+  </view>
+  <scroll-view scroll-x="{{true}}" class="tabs" show-scrollbar="{{false}}">
+    <button class="tab {{!category ? 'selected' : ''}}" bindtap="select" data-name="">全部</button>
+    <button wx:for="{{categories}}" wx:key="*this" class="tab {{category === item ? 'selected' : ''}}" bindtap="select" data-name="{{item}}">{{item}}</button>
+  </scroll-view>
+  <view class="heading"><text>{{category || '今日上架'}} · {{list.length}}</text><text class="small">下拉刷新门店价</text></view>
+  <view wx:if="{{!loaded && busy}}" class="empty">正在获取价目表…</view>
+  <view wx:elif="{{loaded && !list.length}}" class="empty">
+    <view>{{query || category ? '没找到合适的商品' : '暂时没有上架商品'}}</view>
+    <button wx:if="{{query || category}}" class="retry" bindtap="resetFilters">查看全部</button>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="card">
+    <view class="tile {{item.icon}}" aria-hidden="true">
+      <text wx:if="{{item.icon === 'cat'}}">🐱</text><text wx:elif="{{item.icon === 'dog'}}">🐶</text>
+      <text wx:elif="{{item.icon === 'bath'}}">🛁</text><text wx:elif="{{item.icon === 'food'}}">🥫</text>
+      <text wx:elif="{{item.icon === 'care'}}">✂️</text><text wx:elif="{{item.icon === 'fish'}}">🐟</text>
+      <text wx:elif="{{item.icon === 'toy'}}">🎾</text><text wx:else>🛍️</text>
+    </view>
+    <view class="product">
+      <view class="name">{{item.name}}</view>
+      <view class="small stock">{{item.category}} · {{item.status}}</view>
+      <view class="bottom">
+        <view class="value">¥{{item.priceText}}<text class="unit"> / {{item.unit}}</text></view>
+        <template wx:if="{{item.limit}}" is="stepper" data="{{item:item,busy:busy,error:error}}"/>
+        <text wx:else class="small">待补货</text>
+      </view>
+    </view>
+  </view>
+  <view class="footnote">服务时段请到店确认。结账码不锁库存，最终金额以柜台核对为准。</view>
+</view>
+
+<view class="dock" wx:if="{{!open}}">
+  <button class="dockButton" bindtap="showBag">
+    <view class="badge">{{pass ? '✓' : count}}</view>
+    <view class="info">
+      <view class="amount">{{pass ? '结账码 · ' + clock : '¥' + totalText}}</view>
+      <view class="subtitle">{{pass ? '请在柜台出示' : preview ? '离线样品' : '到店付款'}}</view>
+    </view>
+    <view class="action">{{pass ? '出示结账码' : '查看购物袋'}} →</view>
+  </button>
+</view>
+<view wx:if="{{open}}" class="veil" bindtap="hideBag"></view>
+<view wx:if="{{open}}" class="sheet">
+  <view class="sheetHeader">
+    <text>{{pass ? '到店结账码' : '购物袋 · ' + count + ' 件'}}</text>
+    <button bindtap="hideBag" disabled="{{busy}}" class="clear" aria-label="收起">×</button>
+  </view>
+  <block wx:if="{{pass}}">
+    <view class="ticket">
+      <view>让店员输入下方 6 位数字</view>
+      <view class="digits" selectable="{{true}}">{{pass.code}}</view>
+      <view>合计 ¥{{passTotal}}　·　剩余 {{clock}}</view>
+    </view>
+    <view class="message">请与店员核对价格并在柜台付款。出示此码不代表已付款。</view>
+    <button class="primary" bindtap="hideBag">收起，稍后出示</button>
+    <button class="end" bindtap="forget">结束展示并清除本机结账码</button>
+  </block>
+  <block wx:else>
+    <scroll-view scroll-y="{{true}}" class="bag">
+      <view wx:for="{{lines}}" wx:key="id" class="line">
+        <view class="item"><view class="name">{{item.name}}</view>
+          <view class="small">¥{{item.priceText}} × {{item.qty}}　小计 ¥{{item.sum}}</view>
+        </view>
+        <template is="stepper" data="{{item:item,busy:busy,error:error}}"/>
+      </view>
+      <view wx:if="{{!count}}" class="empty">购物袋还是空的</view>
+    </scroll-view>
+    <view class="message" wx:if="{{hint}}">{{hint}}</view>
+    <view wx:if="{{error}}" class="message warn">{{error}}<button class="retry" bindtap="refresh">刷新</button></view>
+    <view class="totals"><text>合计</text><text>¥{{totalText}}</text></view>
+    <button wx:if="{{count}}" class="primary" bindtap="checkout" disabled="{{busy || !!error}}" loading="{{busy}}">{{preview ? '预览到店结账' : '核价并生成结账码'}}</button>
+    <button wx:else class="primary" bindtap="hideBag">继续挑选</button>
+    <view class="small notice">{{preview ? '样品预览不会生成店铺结账码。' : '仅提交货号、数量、价格、版本及重试编号，到店付款。'}}</view>
+  </block>
+</view>

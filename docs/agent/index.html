@@ -5,7 +5,7 @@
 <script defer src="../write/logic.js"></script><script defer src="../drill/lesson.js"></script>
 <script defer src="../pocket/core.js"></script><script defer src="../bench-data.js"></script>
 <script defer src="../palette/palette.js"></script><script defer src="../lab/lab.js"></script>
-<script defer src="../create/brief.js"></script><script defer src="./catalog.js"></script><script defer src="./tools.js"></script>
+<script defer src="../create/brief.js"></script><script defer src="./catalog.js"></script><script defer src="./closing.js"></script><script defer src="./tools.js"></script>
 <script defer src="./core.js"></script><script defer src="./desk.js"></script></head>
 <body>
 <header><a class="logo" href="../index.html"><img src="../mark.svg" width="32" height="32" alt="">澄见</a>
@@ -29,9 +29,9 @@
 <div class="row"><label class="title" for="goal">想让助手做什么？</label><span class="badge" id="mode">正在检查本机</span></div>
 <textarea id="goal" rows="3" maxlength="260" placeholder="例如，给厦门选个拍摄时段，做一份分镜和字幕。"></textarea>
 <div class="chips" id="chips" aria-label="填入示例"></div>
-<details id="materialPanel"><summary>附上原文或旁白 <span id="count">选填</span></summary>
+<details id="materialPanel"><summary>附上素材、旁白或日结汇总 <span id="count">选填</span></summary>
 <label class="sr" for="material">当前任务素材</label><textarea id="material" rows="5" maxlength="4800" placeholder="只使用这次粘贴的内容。不要填写私人资料、内部材料或密钥。"></textarea></details>
-<div class="options"><label id="llmLabel" hidden><input type="checkbox" id="llm"> 让本机千问选工具</label>
+<div class="options"><label id="llmLabel" hidden>选路 <select id="llm"><option value="auto">按需用千问</option><option value="compare">对比千问建议</option><option value="rules">只用规则</option></select></label>
 <label><input type="checkbox" id="fail"> 演示首次调用超时</label></div>
 <div class="row runrow"><small id="privacy">素材留在浏览器，天气联网前需勾选。</small><button class="primary" id="plan">生成计划　→</button></div>
 </section>

@@ -1,6 +1,6 @@
 ---
 name: harbor-create
-description: 为插画和视频写生成提示词，解释灯塔邮差、灯塔信号小游戏的玩法。
+description: 为插画和视频写生成提示词，解释码头吊车、灯塔邮差、灯塔信号小游戏的玩法。
 allowed-tools: image_brief video_brief game_guide
 ---
 

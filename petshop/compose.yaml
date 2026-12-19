@@ -1,0 +1,25 @@
+name: pawdesk
+services:
+  gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SHOP_DOMAIN: ${SHOP_DOMAIN:?Set SHOP_DOMAIN to your domain without https or path}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - gateway_config:/config
+  store:
+    build: .
+    restart: unless-stopped
+    network_mode: service:gateway
+    depends_on: [gateway]
+    volumes:
+      - ledger:/data
+    environment:
+      PET_ORIGIN: https://${SHOP_DOMAIN}
+volumes:
+  certificates:
+  gateway_config:
+  ledger:

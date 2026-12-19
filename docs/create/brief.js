@@ -16,6 +16,7 @@ const HarborBrief=(()=>{
   const draft=brief(subject,/竖屏|9[:：]16/.test(g)?'9:16':'16:9',/推进/.test(g)?'缓慢推进':'固定机位');
   if(name==='image_brief')return {title:'插画提示词 · 本地草稿',text:draft.image};
   if(name==='video_brief')return {title:'视频提示词 · 12 秒分段草稿',text:draft.video};
+  if(g.includes('吊车'))return {title:'码头吊车 · 装船挑战',text:'移动吊车，先减速，再观察绳子的摆向。货箱松开后仍会沿原方向飞一段，提前松手试试。练习时只改变一个参数，再比较落点。',data:{crane:true}};
   const signal=g.includes('信号');
   return {title:signal?'灯塔信号 · 记忆挑战':'灯塔邮差 · 接信挑战',text:signal?'观察灯光的顺序，再依次按下对应按钮。先记两个图标，逐轮延长。':'用左右键或屏幕按钮切换航道，在 60 秒内接信，避开礁石。先看离船最近的物件，保住连收奖励。',data:{signal}};
  }

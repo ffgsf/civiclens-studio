@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爪印小店 · 第一次开店</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./visit.css">
+<style>main,header{max-width:895px}header{flex-wrap:wrap}a{color:#12664e;text-underline-offset:4px}header a{font-weight:bold}
+h1{line-height:1.35;margin-bottom:12px}section{padding:28px 0;border-bottom:1px solid #d6ded6}
+h2{font-size:24px;line-height:1.45}h3{margin:22px 0 6px;font-size:18px}p,li{margin:11px 0;line-height:1.85}ol,ul{padding-left:24px}
+code{font:15px/1.6 Consolas,monospace;background:#ecf0e8;overflow-wrap:anywhere;padding:2px 4px}article{margin-top:15px}
+.banner{background:#cdecd9}.banner p{max-width:100%}.banner a{margin-right:18px}article label{display:block;cursor:pointer;padding:8px 0}input{width:19px;height:19px;vertical-align:middle;accent-color:#12664e}input:checked+span{text-decoration:line-through;color:#547664}details{margin-top:16px}summary{font-weight:bold;cursor:pointer}#progress{font-size:16px;color:#146b56}
+.call{padding:15px 20px;border-left:5px solid #eea55a;background:#fff2db;border-radius:3px 12px 12px 3px}
+@media print{header,button{display:none}article,li{break-inside:avoid}body{font-size:14px}section{padding:12px 0}}</style>
+</head><body>
+<header><a href="../index.html">澄见</a><a href="./index.html">顾客预览</a><a href="#weixin">微信上线</a><button id="print">打印这份说明</button></header>
+<main>
+<div class="banner"><div><small>爪印小店　/　开店手册</small><h1>先在电脑收一单，再决定要不要上微信。</h1>
+<p>只有一个收银台，电脑就能记账。需要顾客用手机看最新价目、来店取单，再准备微信小程序和联网后台。</p>
+<a href="#desktop">电脑怎么用</a><a href="#weixin">店主要准备什么</a></div></div>
+<section id="desktop"><h2>电脑试用，不用登录微信</h2>
+<ol><li>在 64 位 Windows 电脑上双击 <b>爪印小店.exe</b>。稍等片刻，浏览器将打开门店工作台。保持启动窗口开启。手动访问地址为 <code>http://127.0.0.1:18766/desk.html</code>。程序没有数字签名，请只用可信来源的文件。</li>
+<li>首次填店名，并在自己的电脑输入两遍至少 8 位的管理员密码。练习保留 10 项样品，从空店开始就取消勾选。没有预设密码或在线找回服务，请妥善保管。顾客只看价目，无需账号。</li>
+<li>进「商品与服务」新增主粮、零食或按体型拆分的洗护。填货号、名称、单价、单位和上下架状态。商品管理库存，按次服务不扣库存。比如把同一种洗护分成小型犬和中型犬两项。</li>
+<li>进「门店设置」设置店员密码。管理员点退出，换店员身份进入。店员能收现金、打印小票和看日结，不能修改价格或冲销订单。</li></ol>
+<article><h3>用样品练一单</h3><p>打开工作台的「顾客页」，选一袋鲜鸡成猫粮 ¥89，再选一次小型犬洗护 ¥58。确认合计 ¥147，生成 6 位取单码。代码只在本店有效，15 分钟后过期。</p>
+<p>切回收银台，输入六码，试填现金 ¥150。应找 ¥3。只有按最后的确认，才会记录收银。销售后猫粮从 12 袋减到 11 袋。点「订单与日结」看小票。需要撤销时由管理员整单冲销，猫粮恢复到 12 袋，原订单仍可查。</p>
+<p>顾客还没取单时，管理员改价，再取旧码。系统会要求重新选购，避免按旧价误收。正式交钱前核对商品、实收与找零。冲销只是更正记录，退钱需要店里另行办理。</p></article>
+<p class="call">练习也会在当前账本留下记录。正式开店可使用单独的 Windows 用户。店员工作台请留在柜台，给顾客看屏幕时使用未登录的独立浏览器会话。关掉窗口后，门店记录仍留在原电脑、原 Windows 用户的 <code>%LOCALAPPDATA%&#92;PawDesk&#92;store.sqlite3</code>。复制 EXE 只复制程序，另一台电脑会开新账本。</p>
+<p>这里只收现金并记录，未接微信支付、发票、会员储值或在线预约。扫码枪按键盘输入货号使用，小票走系统打印。硬件请先实测。单机试用阶段请保留原有账目，使用前演练断电、对账和数据恢复。</p></section>
+<section><h2>助手只核对，不替你动账</h2>
+<p>从「订单与日结」复制匿名汇总。进<a href="../agent/index.html">澄见助手</a>，先选「收银日结」，再替换示例素材，并按实际情况改写目标。内置样例销售 ¥18.50，备用金 ¥100，钱箱实点 ¥118，差额应为短少 ¥0.50。把实点改为 ¥118.50 再试。</p>
+<p>计算只在浏览器完成。缺少实点数时，只能检查汇总的加减。粘贴内容不代表经过审计的原始订单，真账不要放进演示页。助手存档也只保存在当前浏览器。</p></section>
+<section id="weixin"><h2>想让顾客从微信进店</h2>
+<p>登录个人微信只能帮助扫码。先问店主有没有已经注册好的小程序账号，有的话可走开发成员授权，避免重复注册。以下清单只记录勾选状态，不要在这里输入任何证件或密码。</p>
+<article><div class="between"><h3>上线清单</h3><b id="progress"></b></div>
+<h3>需要店主或管理员亲自做</h3>
+<label><input type="checkbox"><span> 确认是否已有小程序。没有就从电脑打开<a href="https://mp.weixin.qq.com/" target="_blank" rel="noopener">微信公众平台</a>，选择注册「小程序」，按实际营业主体办理。</span></label>
+<label><input type="checkbox"><span> 根据平台要求准备可用邮箱、主体信息、营业执照和管理员本人微信，按提示核验身份。若需缴费，先由店主在官方后台确认。</span></label>
+<label><input type="checkbox"><span> 确认小程序名称、头像、简介、经营类目及资质，按平台要求完成备案和隐私说明。用成员管理授权开发者。资料只在官方入口提交。</span></label>
+<h3>可由开发人员做</h3>
+<label><input type="checkbox"><span> 准备店方控制的服务器、域名和 HTTPS。把收银台与小程序指向同一台线上后台，先用手机流量访问 /api/catalog 验证。</span></label>
+<label><input type="checkbox"><span> 在公众平台「开发管理 → 开发设置 → 服务器域名」添加 request 合法域名。在工程中填写小程序 AppID 和后端地址。不填写商户密钥。</span></label>
+<label><input type="checkbox"><span> 在<a href="https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html" target="_blank" rel="noopener">微信开发者工具</a>导入 petshop/miniprogram，编译、真机预览，检查改价、缺货、旧取单码和重复点击，上传体验版本。</span></label>
+<h3>由店方最后确认</h3>
+<label><input type="checkbox"><span> 店员在同一域名的 /desk.html 收到手机端取单码后再试收银。核对功能、类目和数据处理说明，提交审核，审核通过后由管理员发布。</span></label>
+<small id="local">清单进度保存在本浏览器。</small></article>
+<p class="call">小程序工程目前只带样品。手机里的 127.0.0.1 指向手机自己，无法连接柜台电脑。线上版应以服务器为唯一账本。当前没有自动迁移或双向同步，不能让两台独立电脑各开一本账再假设库存共用。</p>
+<p>顾客用微信选货、店里收现金，不需要给这个工程填写支付密钥。若后续要直接收微信支付，需要单独完成商户接入、支付结果校验和退款对账。</p>
+<details><summary>给开发人员看的入口</summary><p><a href="https://github.com/ffgsf/civiclens-studio/tree/main/petshop">后台与部署说明</a>　<a href="https://github.com/ffgsf/civiclens-studio/tree/main/petshop/miniprogram">小程序源码与配置</a></p><p>未注册时可以先预览店铺样品，若开发者工具要求账号，按官方提示使用测试号。正式联调需要有权限的 AppID。</p></details>
+<p>可核对<a href="https://cloud.tencent.com/document/product/1811/123088">腾讯云的域名配置说明</a>、<a href="https://tjca.miit.gov.cn/jactpub/front/mailpubdetail.do?sysid=40&amp;transactId=643267">通信管理局的备案答复</a>与<a href="https://developer.cloud.tencent.com/article/2799154">上架流程示例</a>。具体要求以店主后台为准。</p>
+</section></main>
+<script>
+const checks=[...document.querySelectorAll('input')],key='civic.paw.open.v1';
+function show(){document.getElementById('progress').textContent=checks.filter(c=>c.checked).length+' / '+checks.length}
+try{const v=JSON.parse(localStorage.getItem(key)||'[]');checks.forEach((c,i)=>c.checked=v[i]===true)}catch{}
+checks.forEach(c=>c.onchange=()=>{show();try{localStorage.setItem(key,JSON.stringify(checks.map(x=>x.checked)))}catch{document.getElementById('local').textContent='无法保存进度，建议打印。'}});
+show();document.getElementById('print').onclick=()=>window.print();
+</script></body></html>

@@ -1,0 +1,19 @@
+{
+  "description": "爪印小店顾客端",
+  "projectname": "pawprint-store",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true
+  },
+  "packOptions": {
+    "ignore": [
+      {"type": "file", "value": "README.md"},
+      {"type": "file", "value": "test.cjs"}
+    ]
+  }
+}

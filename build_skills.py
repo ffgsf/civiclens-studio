@@ -14,6 +14,7 @@ GRANTS = {
     "study": {"drill_card", "bench_result"}, "color-check": {"palette_check"},
     "night-watch": {"lamp_check"}, "journal": {"pocket_prompt"},
     "harbor-create": {"image_brief", "video_brief", "game_guide"},
+    "shop-close": {"shop_check", "shop_report"},
 }
 
 

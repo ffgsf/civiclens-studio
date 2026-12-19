@@ -127,7 +127,7 @@ test('普通脚本加载全部模块，无 DOM 初始化、存储读写或网络
   Object.defineProperty(page,'localStorage',{get:stop});
   vm.createContext(page);
   for(const file of ['outside/forecast.js','studio/story.js','write/logic.js','drill/lesson.js',
-    'pocket/core.js','bench-data.js','palette/palette.js','lab/lab.js','agent/tools.js']){
+    'pocket/core.js','bench-data.js','palette/palette.js','lab/lab.js','agent/closing.js','agent/tools.js']){
     vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),page,{filename:file});
   }
   const ctx=Object.freeze({goal:'比较 #ffffff 与 #000000',material:'读到一行文字。',results:{}});

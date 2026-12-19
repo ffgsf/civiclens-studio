@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10263b">
+  <title>码头吊车 · 澄见</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./crane.css">
+  <script defer src="./physics.js"></script>
+  <script defer src="./harbor.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><img src="../mark.svg" width="28" height="28" alt="">澄见</a>
+  <nav aria-label="逛小站"><a href="../play/index.html">灯塔邮差</a><a href="../signal/index.html">灯塔信号</a><a href="../index.html">回首页 ↗</a></nav>
+</header>
+<main>
+  <section class="title" aria-label="选择玩法">
+    <div><small>港口游乐场　/　03</small><h1>码头吊车<span>。</span></h1></div>
+    <div class="modes"><button id="challenge" aria-pressed="true">六箱挑战</button><button id="lab" aria-pressed="false">调参练习</button></div>
+  </section>
+  <section class="board" aria-label="码头吊运游戏">
+    <div class="bar">
+      <div class="row"><strong id="round">第 1 箱</strong><div id="progress" aria-hidden="true"></div></div>
+      <div class="row" id="scoreboard"><span>得分 <b id="score">0</b></span><span>最佳 <b id="best">0</b></span></div>
+      <div class="row" id="readout" hidden><span id="forecast"></span></div>
+      <button class="ghost" disabled id="pause">暂停</button>
+    </div>
+    <div class="port">
+      <canvas width="960" height="490" id="scene" aria-label="橙色货箱悬在吊车下方，目标是移动船只的绿色甲板。"></canvas>
+      <div class="shade" id="shade" hidden>
+        <strong id="stateTitle"></strong><span id="stateMessage"></span>
+      </div>
+    </div>
+    <div class="read"><span role="status" id="message">按住左右键移动，把整只货箱放进绿色甲板。</span><span id="legend">← → 移动　空格 松钩　P 暂停</span></div>
+    <div class="pads">
+      <button id="left" aria-label="向左移动" class="move"><span>←</span> 左移</button>
+      <button class="action" id="release">开始挑战</button>
+      <button id="right" aria-label="向右移动" class="move">右移 <span>→</span></button>
+    </div>
+  </section>
+  <noscript>请启用 JavaScript 后再操作吊车。</noscript>
+  <section class="tuning" id="tuning" hidden>
+    <h2>如果重力变小呢？</h2>
+    <p>白色虚框是现在松钩的落点，绿色尖角是到达时的船心。先松钩一次，等货箱重新挂起后，改变一个参数，点「按上次时刻重放」。</p>
+    <div class="sliders">
+      <label>重力 <output id="gval" for="gravity"></output><input id="gravity" type="range" min="320" max="1400" step="20" value="880"></label>
+      <label>绳长 <output id="rval" for="rope"></output><input id="rope" type="range" min="120" max="205" step="5" value="140"></label>
+      <label>船速系数 <output id="sval" for="speed"></output><input id="speed" type="range" min="0" max="1.2" step="0.05" value="0.55"></label>
+    </div>
+    <div class="lab-actions"><button id="replay" disabled>按上次时刻重放</button><button id="defaults">恢复参数</button></div>
+    <div class="records" id="records" aria-live="polite">松钩后会保留最近两次落点，方便比较。</div>
+  </section>
+  <div class="foot"><span id="store">挑战自动保存在本浏览器，练习不计分。</span><button id="restart" disabled>重新开始 ↻</button></div>
+  <details>
+    <summary>怎样提高命中率？</summary>
+    <p>第一箱先向右移。微调位置后松开方向键，让箱子慢慢稳下来。前两箱有预测虚线，瞄准时留意船的移动方向。整箱落进绿色区得 100 分，中心偏差在 12 像素以内得 150 分。连续命中，每多一箱再加 10 分。</p>
+    <p>手机上按住左右键，另一根手指点松钩。键盘可用方向键或 A / D 移动，空格松钩，P 暂停。切去别的标签页会暂停。切换到练习后，随时可以回到原来的挑战。</p>
+    <p>试试在练习中把船速调成零。带着水平速度松钩，记录落点，再把重力从 880 调到 440，按同一时刻重放。飞得越久，同样的横向速度就能带着箱子走得越远。</p>
+  </details>
+  <footer><a href="../index.html">← 回到澄见</a></footer>
+</main>
+</body>
+</html>
